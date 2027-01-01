@@ -15,22 +15,22 @@ The single record of what is done and what remains. **Every contribution must up
 | 0: Planning | 5 | 10 | 50% |
 | 1: Validate demand | 0 | 7 | 0% |
 | 2: Contract (`proviso-contracts`) | 0 | 21 | 0% |
-| 3: SDK (`proviso-sdk`) | 0 | 16 | 0% |
+| 3: SDK (`proviso-sdk`) | 0 | 17 | 0% |
 | 4: Drips Wave | 0 | 7 | 0% |
 | 5: API (`proviso-api`) | 0 | 14 | 0% |
-| 6: Web app (`proviso-web`) | 0 | 17 | 0% |
+| 6: Web app (`proviso-web`) | 0 | 18 | 0% |
 | 7: Harden | 0 | 12 | 0% |
 | 8: Pilot | 0 | 5 | 0% |
-| **Readiness (Phases 0 to 7)** | **5** | **104** | **4%** |
+| **Readiness (Phases 0 to 7)** | **5** | **106** | **4%** |
 <!-- progress:end -->
 
 Percentages count tasks, not effort. Most finished tasks so far are planning documents. **The repos are scaffolds: folders, data models and placeholders. No feature works yet.**
 
 ## Start here
 
-1. **P-06 and P-07:** accept or reject the main decisions.
-2. **P-08 and P-09:** settle the name and license.
-3. **P-10:** create the repos.
+1. **P-09:** add the Apache-2.0 `LICENSE` file to all four repos.
+2. **P-08:** search the EU trademark register.
+3. **P-06, P-07 and P-10:** the owner confirms these are done. That opens gate G1.
 4. **V-01 and V-02:** start interviews now. They need no code.
 5. **C-01 and C-02:** finish CI, then test whether 10-line orders fit network limits.
 
@@ -66,11 +66,11 @@ Finish the decisions that everything else depends on.
 | P-03 | Simulate budget and payment rules | 15 scenarios and random runs balance | Maintainer | S | P-02 | Done | `PRD.md` appendix A |
 | P-04 | Write agent rules and limits | Agent files and blacklist written | Maintainer | S | P-02 | Done | `AGENTS.md`, `CLAUDE.md`, `Constraints.md` |
 | P-05 | Write roadmap and its update check | Check script passes on this file | Maintainer | S | P-04 | Done | `ROADMAP.md`, `scripts/roadmap.py` |
-| P-06 | Review every entry in the decision log | Each is Accepted or Rejected, starting with D-002, D-003 and D-005 | Human | S | P-02 | Todo |  |
-| P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Todo |  |
-| P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Todo |  |
-| P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Todo |  |
-| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Remaining: license (P-09), name (P-08) |
+| P-06 | Review every entry in the decision log | Each is Accepted or Rejected, starting with D-002, D-003 and D-005 | Human | S | P-02 | Doing | Owner accepted all 26 on 2027-01-01, `docs/Decision.md`. Waiting for the owner to confirm this row |
+| P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Doing | Owner accepted all defaults on 2027-01-01, `docs/PRD.md` section 13. Waiting for the owner to confirm this row |
+| P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Doing | Name kept, Provisopay for packages and domain (D-026). Remaining: EU trademark register not searched |
+| P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Doing | Apache-2.0 chosen (D-025). Remaining: owner adds `LICENSE` to all four repos |
+| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Remaining: `LICENSE` files (P-09), EU trademark search (P-08) |
 
 ## Phase 1: Validate demand
 
@@ -135,7 +135,8 @@ Give the app and contributors one safe way in.
 | S-13 | Full purchase in one command | `examples/full-loop.ts` passes on testnet: 600 available, 0 reserved, 400 spent | Maintainer | M | S-08, S-09, C-21 | Todo |  |
 | S-14 | Demo screen | Shows budget totals changing through the loop | Open | M | S-13 | Todo |  |
 | S-15 | Quick-start guide | A new developer completes it without help | Open | S | S-13 | Todo |  |
-| S-16 | Publish a test version | Package published by a maintainer with pinned contract hash | Human | S | S-12, S-13 | Todo |  |
+| S-16 | Publish a test version | Package published by a maintainer with pinned contract hash | Human | S | S-12, S-13, S-17 | Todo |  |
+| S-17 | Rename the package to `@provisopay/sdk` | Package name, docs and every reference in the API and web app changed; checks pass | Maintainer | S | P-08 | Todo |  |
 
 ## Phase 4: Drips Wave
 
@@ -198,6 +199,7 @@ Let a non-technical person complete a purchase.
 | U-15 | Accessibility and mobile pass | Core flows meet WCAG 2.2 AA and work at 360 px | Open | M | U-13 | Todo |  |
 | U-16 | Full browser tests | Main loop, silent receiver, dispute and refund pass | Open | L | U-11, U-14 | Todo |  |
 | U-17 | Unaided user test | 3 non-technical people each complete an order without help | Human | M | U-15, U-16 | Todo |  |
+| U-19 | Fix wallet package licenses | No GPL package in the built app; the Reown license read and accepted, or those wallets left out | Maintainer | S | U-01 | Todo |  |
 | U-18 | Split-purchase warning (P1) | Similar orders within 30 days are flagged | Open | S | U-06 | Todo |  |
 
 ## Phase 7: Harden
@@ -215,7 +217,7 @@ Prove it is safe enough for real money.
 | H-07 | Monitoring | Alerts tested for mismatch, lag, outage and failed jobs | Maintainer | M | A-12 | Todo |  |
 | H-08 | Speed check | 95% of changes appear within 15 seconds | Maintainer | S | U-16 | Todo |  |
 | H-09 | Legal approval, terms and privacy notice | Written approval for the pilot country | Human | L | V-04, V-07 | Todo |  |
-| H-10 | Dependency and license review | No unresolved serious warning or incompatible license | Open | S | U-16 | Todo |  |
+| H-10 | Dependency and license review | No unresolved serious warning or incompatible license | Open | S | U-16, U-19 | Todo |  |
 | H-11 | Balance caps in the app | Deposits above the pilot cap are blocked in the app | Maintainer | S | U-05 | Todo |  |
 | H-12 | Mainnet go or no-go | All tasks above Done; decision recorded by a maintainer | Human | S | A-14, U-17, H-03, H-04, H-06, H-07, H-08, H-09, H-10, H-11 | Todo |  |
 

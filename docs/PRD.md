@@ -258,7 +258,9 @@ Check the live Wave rules before applying. They change between cycles.
 | Escrow or money-transmission rules apply | Medium to high | Legal advice per pilot country before mainnet |
 | A competitor adds the missing piece | Medium | Ship the full loop early |
 
-## 13. Decisions needed from you
+## 13. Product decisions
+
+The owner accepted every default below on 2027-01-01. They are what we build on, not proven facts. Interviews test 1, 3, 4 and 8 (V-02, V-03), and V-04 checks 7.
 
 | # | Question | Default used here |
 |---|---|---|

@@ -10,36 +10,43 @@ Records **why** a library or pattern was chosen. What the system does is in `ARC
 - State the evidence. If it is only judgment, say "Judgment".
 - Keep each entry short. If there was no real alternative, it does not need an entry.
 
-**All entries dated 2027-01-01 were proposed by AI during planning. None has been tested in working code or accepted by a maintainer.**
+**D-001 to D-026 were proposed by AI and accepted by the project owner on 2027-01-01, using `plans/decision-sheet.md`. None has been tested in working code yet.**
+
+Three were accepted with a follow-up:
+- **D-014:** look again before building screens (U-01).
+- **D-016:** two wallet packages have license problems that must be solved before release (U-19).
+- **D-024:** confirm event size in C-02.
 
 ## Index
 
 | ID | Decision | Status | Confidence |
 |---|---|---|---|
-| D-001 | One contract per organization | Proposed | High |
-| D-002 | Contracts cannot be upgraded | Proposed | Medium |
-| D-003 | Own escrow, not Trustless Work | Proposed | Medium |
-| D-004 | Code hash check, no factory | Proposed | High |
-| D-005 | Silence leads to the arbiter, never payment | Proposed | Medium |
-| D-006 | No dispute timeout | Proposed | Medium |
-| D-007 | No deliveries after the deadline | Proposed | High |
-| D-008 | One-sided actions, no joint agreements | Proposed | High |
-| D-009 | Four repos, two at first | Proposed | Medium |
-| D-010 | TypeScript outside contracts | Proposed | High |
-| D-011 | Fastify | Proposed | Medium |
-| D-012 | PostgreSQL with Drizzle | Proposed | Medium |
-| D-013 | `pg-boss`, not Redis | Proposed | High |
-| D-014 | Next.js | Proposed | Low |
-| D-015 | TanStack Query, no global store | Proposed | High |
-| D-016 | Stellar Wallets Kit | Proposed | Medium |
-| D-017 | SEP-10 sign-in with a cookie session | Proposed | High |
-| D-018 | Salted hash on-chain, private data off-chain | Proposed | High |
-| D-019 | Own indexer using RPC events | Proposed | Medium |
-| D-020 | One roadmap file, enforced by CI | Proposed | Medium |
-| D-021 | Biome for formatting and linting | Proposed | Medium |
-| D-022 | Private names kept out of chain-derived tables | Proposed | High |
-| D-023 | Salted hash for budget names | Proposed | High |
-| D-024 | Money events carry balances directly | Proposed | Medium |
+| D-001 | One contract per organization | Accepted | High |
+| D-002 | Contracts cannot be upgraded | Accepted | Medium |
+| D-003 | Own escrow, not Trustless Work | Accepted | Medium |
+| D-004 | Code hash check, no factory | Accepted | High |
+| D-005 | Silence leads to the arbiter, never payment | Accepted | Medium |
+| D-006 | No dispute timeout | Accepted | Medium |
+| D-007 | No deliveries after the deadline | Accepted | High |
+| D-008 | One-sided actions, no joint agreements | Accepted | High |
+| D-009 | Four repos, two at first | Accepted | Medium |
+| D-010 | TypeScript outside contracts | Accepted | High |
+| D-011 | Fastify | Accepted | Medium |
+| D-012 | PostgreSQL with Drizzle | Accepted | Medium |
+| D-013 | `pg-boss`, not Redis | Accepted | High |
+| D-014 | Next.js | Accepted | Low |
+| D-015 | TanStack Query, no global store | Accepted | High |
+| D-016 | Stellar Wallets Kit | Accepted | Medium |
+| D-017 | SEP-10 sign-in with a cookie session | Accepted | High |
+| D-018 | Salted hash on-chain, private data off-chain | Accepted | High |
+| D-019 | Own indexer using RPC events | Accepted | Medium |
+| D-020 | One roadmap file, enforced by CI | Accepted | Medium |
+| D-021 | Biome for formatting and linting | Accepted | Medium |
+| D-022 | Private names kept out of chain-derived tables | Accepted | High |
+| D-023 | Salted hash for budget names | Accepted | High |
+| D-024 | Money events carry balances directly | Accepted | Medium |
+| D-025 | Apache-2.0 license | Accepted | High |
+| D-026 | Proviso as the product, Provisopay for packages and domain | Accepted | Medium |
 
 ## Entries
 
@@ -184,6 +191,22 @@ Records **why** a library or pattern was chosen. What the system does is in `ARC
 - **Rejected:** also emitting `budget_changed` for every action, which adds a second event each time.
 - **Cost:** slightly larger events.
 - **Revisit if:** C-02 shows events use too much of the limit.
+
+### D-025: Apache-2.0 license
+- **Date / author:** 2027-01-01, agent. Accepted by the owner.
+- **Why:** others can use the code freely, contributors also grant patent rights, and it matches `soroban-sdk`.
+- **Evidence:** every direct dependency in the four repos is MIT, Apache-2.0 or a choice of the two.
+- **Rejected:** MIT (says nothing about patents); AGPL-3.0 (some companies avoid it, and it makes a closed paid version harder).
+- **Cost:** a competitor can copy everything.
+- **Revisit if:** the business model needs a closed or restricted part. Released versions stay Apache-2.0.
+
+### D-026: Proviso as the product, Provisopay for packages and domain
+- **Date / author:** 2027-01-01, agent. Accepted by the owner.
+- **Why:** "Proviso" is taken on npm, crates.io, GitHub and the main domains. "Provisopay" was not found on npm, crates.io or the .com, .org and .app domains.
+- **Evidence:** registry lookups on 2027-01-01. US trademark application 97211789 and UK application UK00004378445 cover different products. The EU register was not checked.
+- **Rejected:** renaming the product now. No clear conflict was found.
+- **Cost:** two names to explain.
+- **Revisit if:** a trademark lawyer finds a conflict, or an owner objects.
 
 ## Template
 

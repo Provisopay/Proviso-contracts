@@ -27,4 +27,4 @@ make check
 
 ## License
 
-No license has been chosen yet (P-09). Do not accept outside contributions until it has.
+Apache-2.0 has been chosen (D-025), but the `LICENSE` file is not added yet. Do not accept outside contributions until it is.
