@@ -37,6 +37,9 @@ Records **why** a library or pattern was chosen. What the system does is in `ARC
 | D-019 | Own indexer using RPC events | Proposed | Medium |
 | D-020 | One roadmap file, enforced by CI | Proposed | Medium |
 | D-021 | Biome for formatting and linting | Proposed | Medium |
+| D-022 | Private names kept out of chain-derived tables | Proposed | High |
+| D-023 | Salted hash for budget names | Proposed | High |
+| D-024 | Money events carry balances directly | Proposed | Medium |
 
 ## Entries
 
@@ -159,6 +162,28 @@ Records **why** a library or pattern was chosen. What the system does is in `ARC
 - **Rejected:** ESLint with Prettier. More rules available, but two tools to keep in step across three repos.
 - **Evidence:** Judgment.
 - **Revisit if:** we need a rule it does not have.
+
+### D-022: Private names kept out of chain-derived tables
+- **Date / author:** 2027-01-01, agent. The owner approved the plan in `docs/plans/event-and-data-gaps.md`.
+- **Why:** names are not on-chain, so a rebuild could not restore them. Private tables also referenced a chain-derived table, which would block emptying it.
+- **Rejected:** keeping names in `orgs` and `budgets` and skipping them in a rebuild. That relies on everyone remembering the exception.
+- **Cost:** a join to show a name.
+- **Revisit if:** names are ever published on-chain.
+
+### D-023: Salted hash for budget names
+- **Date / author:** 2027-01-01, agent. The owner approved the plan in `docs/plans/event-and-data-gaps.md`.
+- **Why:** budget names are short and easy to guess, so a plain hash would reveal them. This extends D-018.
+- **Rejected:** a plain hash (guessable); no hash (nothing ties a name to its budget).
+- **Cost:** if the salt is lost, the name cannot be verified.
+- **Revisit if:** D-018 changes.
+
+### D-024: Money events carry balances directly
+- **Date / author:** 2027-01-01, agent. The owner approved the plan in `docs/plans/event-and-data-gaps.md`.
+- **Why:** the indexer can check its totals from one event.
+- **Evidence:** Judgment. The size cost is measured in C-02.
+- **Rejected:** also emitting `budget_changed` for every action, which adds a second event each time.
+- **Cost:** slightly larger events.
+- **Revisit if:** C-02 shows events use too much of the limit.
 
 ## Template
 
