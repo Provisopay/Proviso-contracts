@@ -1,0 +1,274 @@
+# Roadmap
+
+The single record of what is done and what remains. **Every contribution must update this file** (see "How to update").
+
+- **100% ready** means every required task in Phases 0 to 7 is Done, ending with the mainnet go or no-go (H-12).
+- Phase 8 is the real-money pilot. It is tracked separately.
+- **(P1)** tasks are useful but not required for 100%.
+- There are no dates, because team size and review time are not known.
+
+## Progress
+
+<!-- progress:start -->
+| Phase | Done | Required | Ready |
+|---|---|---|---|
+| 0: Planning | 5 | 10 | 50% |
+| 1: Validate demand | 0 | 7 | 0% |
+| 2: Contract (`proviso-contracts`) | 0 | 21 | 0% |
+| 3: SDK (`proviso-sdk`) | 0 | 16 | 0% |
+| 4: Drips Wave | 0 | 7 | 0% |
+| 5: API (`proviso-api`) | 0 | 14 | 0% |
+| 6: Web app (`proviso-web`) | 0 | 17 | 0% |
+| 7: Harden | 0 | 12 | 0% |
+| 8: Pilot | 0 | 5 | 0% |
+| **Readiness (Phases 0 to 7)** | **5** | **104** | **4%** |
+<!-- progress:end -->
+
+Percentages count tasks, not effort. Most finished tasks so far are planning documents. **The repos are scaffolds: folders, data models and placeholders. No feature works yet.**
+
+## Start here
+
+1. **P-06 and P-07:** accept or reject the main decisions.
+2. **P-08 and P-09:** settle the name and license.
+3. **P-10:** create the repos.
+4. **V-01 and V-02:** start interviews now. They need no code.
+5. **C-01 and C-02:** finish CI, then test whether 10-line orders fit network limits.
+
+**Longest chain:** repos → contract → SDK → testnet loop → API and web app → audit → go or no-go. The audit and interviews depend on other people, so arrange both early.
+
+## Gates
+
+Work past a gate does not start until it is met.
+
+| Gate | Needs | Unlocks |
+|---|---|---|
+| G1 Plan accepted | P-06 to P-10 | Feature code. Scaffolds are allowed earlier |
+| G2 Interface frozen | C-03 | SDK bindings and mock |
+| G3 Core works | S-13 | Demo and Drips Wave |
+| G4 Demand confirmed | V-07 says continue | API and web features. Empty scaffolds are allowed earlier |
+| G5 App usable | U-17 | Final readiness checks |
+| G6 Ready | H-12 | Mainnet |
+
+## How to read the tables
+
+- **Who:** Human = a person must do it, though AI may prepare drafts. Maintainer = AI may do it after approval. Open = anyone, including Wave contributors.
+- **Size:** S, M or L compared with other tasks, not hours.
+- **Status:** Todo, Doing, Blocked, Done or Cut.
+
+## Phase 0: Planning
+
+Finish the decisions that everything else depends on.
+
+| ID | Task | Done when | Who | Size | Needs | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| P-01 | Draft PRD | Users, scope, requirements and scenarios written | Maintainer | S | - | Done | `PRD.md` |
+| P-02 | Draft architecture, flows and structure | Documents exist and every diagram parses | Maintainer | M | P-01 | Done | `ARCHITECTURE.md`, `FLOW.md`, `project_structure.md` |
+| P-03 | Simulate budget and payment rules | 15 scenarios and random runs balance | Maintainer | S | P-02 | Done | `PRD.md` appendix A |
+| P-04 | Write agent rules and limits | Agent files and blacklist written | Maintainer | S | P-02 | Done | `AGENTS.md`, `CLAUDE.md`, `Constraints.md` |
+| P-05 | Write roadmap and its update check | Check script passes on this file | Maintainer | S | P-04 | Done | `ROADMAP.md`, `scripts/roadmap.py` |
+| P-06 | Review every entry in the decision log | Each is Accepted or Rejected, starting with D-002, D-003 and D-005 | Human | S | P-02 | Todo |  |
+| P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Todo |  |
+| P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Todo |  |
+| P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Todo |  |
+| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay. Remaining: code owners, branch protection, secret scanning, required checks |
+
+## Phase 1: Validate demand
+
+Find out whether anyone will use this before building the app. Runs alongside Phases 2 and 3.
+
+| ID | Task | Done when | Who | Size | Needs | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| V-01 | Write interview questions | Covers USDC, approval habits, late payment and team size, without leading questions | Open | S | P-07 | Todo |  |
+| V-02 | Interview 10 organizations | 10 sets of notes; number willing to hold purchasing funds in USDC recorded | Human | L | V-01 | Todo |  |
+| V-03 | Interview 5 sellers | Notes cover value of a visible reserve, wallet use and arbitration on silence | Human | M | V-01 | Todo |  |
+| V-04 | Check law and tax in the first country | Written answers on escrow, money transmission and withholding tax | Human | M | P-07 | Todo |  |
+| V-05 | Test cashing out USDC in the first country | A real small conversion completed, with cost and time recorded | Human | S | P-07 | Todo |  |
+| V-06 | Find a credible arbiter | One organization agrees in writing to act in the pilot | Human | M | V-04 | Todo |  |
+| V-07 | Decide: continue, change or stop | Decision recorded in `Decision.md` against the PRD stop signal | Human | S | V-02, V-03, V-04, V-05 | Todo |  |
+
+## Phase 2: Contract (`proviso-contracts`)
+
+Build the money rules. All source files here are locked.
+
+| ID | Task | Done when | Who | Size | Needs | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| C-01 | Scaffold the repo | `make setup` and `make check` work from a clean clone and in CI | Maintainer | M | P-10 | Doing | Scaffold compiles and tests pass. Remaining: GitHub CI, WebAssembly build |
+| C-02 | Measure resource use early | Prototype with 10 lines and 5 approvals measured; line limit confirmed or lowered | Maintainer | M | C-01 | Todo |  |
+| C-03 | Freeze interface spec v1 | `spec/org.v1.json` approved; changes now need a decision entry | Maintainer | M | C-02 | Todo |  |
+| C-04 | Write shared scenario file | S01 to S15 in `scenarios.json` with expected balances | Open | S | C-03 | Doing | Expected balances drafted. Remaining: steps |
+| C-05 | Types, storage, events and errors | Round-trip and entry lifetime tests pass | Maintainer | M | C-03 | Doing | Types, keys, events and errors drafted. Remaining: storage helpers and tests |
+| C-06 | Roles and separation checks | Every forbidden role overlap has a failing-case test | Maintainer | M | C-05 | Todo |  |
+| C-07 | Deposit, withdrawal and reconcile | Two different people needed to withdraw; surplus credited correctly | Maintainer | M | C-06 | Todo |  |
+| C-08 | Budgets | Create, allocate and deallocate keep the accounting equations true | Maintainer | S | C-07 | Todo |  |
+| C-09 | Submit, approve, reject, cancel and reserve | Final approval reserves everything or changes nothing | Maintainer | L | C-08 | Todo |  |
+| C-10 | Acknowledge, decline, payout and extend deadline | Late acknowledgement fails; payout cannot be the contract | Maintainer | M | C-09 | Todo |  |
+| C-11 | Submit and review delivery, with `pay_accepted()` | 8 of 10 pays exactly 400; claims after the deadline fail | Maintainer | L | C-10 | Todo |  |
+| C-12 | Escalate, resolve, raise acceptance and drop dispute | Payment stays between accepted and claimed amounts | Maintainer | L | C-11 | Todo |  |
+| C-13 | Replace arbiter and receiver | Swapped arbiter proposal fails; separation rules rechecked | Maintainer | M | C-12 | Todo |  |
+| C-14 | Close, seller close and refund | Unpaid money returns; refunds cannot exceed payments | Maintainer | M | C-12 | Todo |  |
+| C-15 | Freeze | New activity stops; every settlement action still works | Maintainer | S | C-13, C-14 | Todo |  |
+| C-16 | Scenario tests | All 15 pass against the real contract | Open | M | C-04, C-15 | Todo |  |
+| C-17 | Randomized accounting and closing tests | Equations hold; buyer can always close if nothing is escalated | Maintainer | L | C-15 | Todo |  |
+| C-18 | Attack tests | Every attack listed in architecture section 9 has a test | Open | L | C-15 | Todo |  |
+| C-19 | Archived data recovery test | An expired order is restored and completed | Open | M | C-15 | Todo |  |
+| C-20 | Repeatable build and published code hash | Two machines produce the same hash | Maintainer | M | C-15 | Todo |  |
+| C-21 | Testnet deployment | One command deploys and seeds; address and hash recorded | Maintainer | M | C-16, C-17, C-20 | Todo |  |
+
+## Phase 3: SDK (`proviso-sdk`)
+
+Give the app and contributors one safe way in.
+
+| ID | Task | Done when | Who | Size | Needs | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| S-01 | Scaffold the repo | `pnpm setup:dev` and `pnpm check` work from a clean clone and in CI | Maintainer | M | P-10 | Doing | Scaffold passes `pnpm check`. Remaining: GitHub CI |
+| S-02 | Generate bindings | CI fails if output differs from the pinned spec | Maintainer | M | S-01, C-03 | Todo |  |
+| S-03 | Amount conversion | Text and `bigint` convert both ways with no rounding | Open | S | S-01 | Todo |  |
+| S-04 | Mock client | Runs S01 to S15 in memory with the frozen interface | Maintainer | L | S-02, C-04 | Todo |  |
+| S-05 | Plain-language errors | Every error number has a message and a next step | Open | M | S-02 | Todo |  |
+| S-06 | Event decoding | Every event decodes; unknown versions fail clearly | Open | M | S-02 | Todo |  |
+| S-07 | Private-details fingerprint | Shared test vectors published and passing | Maintainer | M | S-01 | Todo |  |
+| S-08 | Genuine-contract, token and payout checks | Wrong hash, unknown token and missing trustline are all caught | Maintainer | M | S-02 | Todo |  |
+| S-09 | Build, sign and track transactions | Unknown results are looked up by hash and never resent | Maintainer | L | S-02 | Todo |  |
+| S-10 | Restore archived entries | SDK restores and retries after asking the user | Maintainer | M | S-09, C-19 | Todo |  |
+| S-11 | Photo evidence adapter | Produces a stable file hash and a viewable record | Open | S | S-01 | Todo |  |
+| S-12 | Mock and contract agree | Same scenarios give the same balances, states and errors | Open | M | S-04, C-16 | Todo |  |
+| S-13 | Full purchase in one command | `examples/full-loop.ts` passes on testnet: 600 available, 0 reserved, 400 spent | Maintainer | M | S-08, S-09, C-21 | Todo |  |
+| S-14 | Demo screen | Shows budget totals changing through the loop | Open | M | S-13 | Todo |  |
+| S-15 | Quick-start guide | A new developer completes it without help | Open | S | S-13 | Todo |  |
+| S-16 | Publish a test version | Package published by a maintainer with pinned contract hash | Human | S | S-12, S-13 | Todo |  |
+
+## Phase 4: Drips Wave
+
+Bring in contributors once there is something real to show.
+
+| ID | Task | Done when | Who | Size | Needs | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| W-01 | README and short demo video | Shows 8 of 10 items accepted and the remainder returned | Maintainer | S | S-14 | Todo |  |
+| W-02 | Clean-clone test | Someone outside the project sets up both repos with one command each | Human | S | S-15 | Todo |  |
+| W-03 | Check live Wave rules | Limits, dates and identity checks confirmed | Human | S | W-01 | Todo |  |
+| W-04 | Write the first 10 issues | Each uses the template and fits in one week | Maintainer | M | W-03 | Todo |  |
+| W-05 | Apply with the first two repos | Application sent after W-01, W-02 and W-04; result recorded | Human | S | W-01, W-02, W-04 | Todo |  |
+| W-06 | Run the first Wave | Every submitted PR reviewed before the Wave closes | Human | L | W-05 | Todo |  |
+| W-07 | Review the first Wave | Lessons recorded; issue cap for the next Wave set | Human | S | W-06 | Todo |  |
+
+## Phase 5: API (`proviso-api`)
+
+Store private details and make chain data easy to search. Starts only if V-07 says continue.
+
+| ID | Task | Done when | Who | Size | Needs | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| A-01 | Scaffold the repo | Setup, check, local database and CI work from a clean clone | Maintainer | M | V-07, S-16 | Doing | Folder structure and data models only. Remaining: local database setup, CI. Feature work waits for V-07 |
+| A-02 | Database tables and migrations | All architecture section 7.2 tables exist; clean install works | Maintainer | M | A-01 | Doing | Models drafted and loaded into PostgreSQL once. Remaining: review, first migration |
+| A-03 | Wallet sign-in | Expired, reused and wrong-site challenges fail | Maintainer | L | A-02 | Todo |  |
+| A-04 | Access rules | Each role and order party tested, including denied cases | Maintainer | M | A-03 | Todo |  |
+| A-05 | Register organizations | Unknown code hash is refused | Open | S | A-04, S-08 | Todo |  |
+| A-06 | Private order drafts | Hash matches the SDK and links to the on-chain order | Open | M | A-04, S-07 | Todo |  |
+| A-07 | Private documents | Scanned uploads; links expire within 5 minutes; access logged | Maintainer | L | A-04 | Todo |  |
+| A-08 | Event indexer | Restart halfway loses and duplicates nothing | Maintainer | L | A-05, S-06 | Todo |  |
+| A-09 | Rebuild from the contract | Emptied chain tables are restored to matching balances | Maintainer | L | A-08 | Todo |  |
+| A-10 | Budgets, orders and timeline | Results match the contract and respect access rules | Open | M | A-08 | Todo |  |
+| A-11 | Tasks for the signed-in user | Correct list for each role | Open | M | A-10 | Todo |  |
+| A-12 | Hourly comparison and alerts | A planted mismatch triggers an alert | Maintainer | M | A-08 | Todo |  |
+| A-13 | API description file | Generated and checked in CI | Open | S | A-10 | Todo |  |
+| A-14 | Backup and restore drill | Private details restored from backup and hashes verified | Human | M | A-07 | Todo |  |
+| A-15 | Email notifications (P1) | Approvals, deliveries, deadlines and payments covered | Open | M | A-10 | Todo |  |
+| A-16 | CSV export (P1) | Totals match the contract | Open | S | A-10 | Todo |  |
+| A-17 | Read-only auditor access (P1) | Auditor can view and cannot change anything | Maintainer | M | A-07 | Todo |  |
+
+## Phase 6: Web app (`proviso-web`)
+
+Let a non-technical person complete a purchase.
+
+| ID | Task | Done when | Who | Size | Needs | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| U-01 | Reconsider Next.js, then scaffold | D-014 settled; setup, check and CI work | Maintainer | M | V-07, S-16 | Doing | Folder structure only, using Next.js provisionally. Remaining: settle D-014, CI. Feature work waits for V-07 |
+| U-02 | Wallet connection and sign-in | Switching account clears the old session and data | Maintainer | M | U-01, A-03 | Todo |  |
+| U-03 | Transaction progress | All states in flow section 11 shown, including Unknown | Maintainer | M | U-01, S-09 | Todo |  |
+| U-04 | Organization setup and settings | People, roles, tiers, windows and freeze work | Open | L | U-02, U-03, A-05 | Todo |  |
+| U-05 | Budgets | Deposit, allocate, withdraw and view all four totals | Open | M | U-04, A-10 | Todo |  |
+| U-06 | New purchase request | Warns about low budget and too few approvers | Open | L | U-05, A-06, A-07 | Todo |  |
+| U-07 | Order page and approvals | Shows budget effect before signing | Open | L | U-06 | Todo |  |
+| U-08 | Seller page | Reserve checked from the chain; warnings block acknowledgement | Maintainer | L | U-03, S-08, A-06 | Todo |  |
+| U-09 | Receive goods | Works at 360 px with photo and per-line quantities | Open | M | U-07, U-08, S-11 | Todo |  |
+| U-10 | Disputes and arbiter page | Every way out of a dispute is available | Open | L | U-09 | Todo |  |
+| U-11 | Close, extend, refund and replace people | Each action shows its effect first | Open | M | U-09 | Todo |  |
+| U-12 | Dashboard | Shows work waiting for the signed-in user | Open | M | U-07, A-11 | Todo |  |
+| U-13 | Required notices | All PRD section 6 rules appear where they matter | Open | S | U-10 | Todo |  |
+| U-14 | Failure behavior | Every row in flow section 12 tested | Open | M | U-10, U-12 | Todo |  |
+| U-15 | Accessibility and mobile pass | Core flows meet WCAG 2.2 AA and work at 360 px | Open | M | U-13 | Todo |  |
+| U-16 | Full browser tests | Main loop, silent receiver, dispute and refund pass | Open | L | U-11, U-14 | Todo |  |
+| U-17 | Unaided user test | 3 non-technical people each complete an order without help | Human | M | U-15, U-16 | Todo |  |
+| U-18 | Split-purchase warning (P1) | Similar orders within 30 days are flagged | Open | S | U-06 | Todo |  |
+
+## Phase 7: Harden
+
+Prove it is safe enough for real money.
+
+| ID | Task | Done when | Who | Size | Needs | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| H-01 | Threat review | Each row in architecture section 8 has a test or an accepted risk | Maintainer | M | U-16, A-12 | Todo |  |
+| H-02 | Independent contract audit | Report received for the exact release code | Human | L | C-17, C-18, C-20, H-01 | Todo |  |
+| H-03 | Fix and recheck audit findings | No open critical or high finding | Maintainer | L | H-02 | Todo |  |
+| H-04 | Security test of API and web app | No open critical or high finding | Human | L | H-01 | Todo |  |
+| H-05 | Practice moving to a new contract | Freeze, settle and move completed on testnet using a written guide | Maintainer | M | C-21, U-16 | Todo |  |
+| H-06 | Incident and lost-key plan | Practiced once; contacts and steps written | Human | M | H-05 | Todo |  |
+| H-07 | Monitoring | Alerts tested for mismatch, lag, outage and failed jobs | Maintainer | M | A-12 | Todo |  |
+| H-08 | Speed check | 95% of changes appear within 15 seconds | Maintainer | S | U-16 | Todo |  |
+| H-09 | Legal approval, terms and privacy notice | Written approval for the pilot country | Human | L | V-04, V-07 | Todo |  |
+| H-10 | Dependency and license review | No unresolved serious warning or incompatible license | Open | S | U-16 | Todo |  |
+| H-11 | Balance caps in the app | Deposits above the pilot cap are blocked in the app | Maintainer | S | U-05 | Todo |  |
+| H-12 | Mainnet go or no-go | All tasks above Done; decision recorded by a maintainer | Human | S | A-14, U-17, H-03, H-04, H-06, H-07, H-08, H-09, H-10, H-11 | Todo |  |
+
+## Phase 8: Pilot
+
+Real use after readiness reaches 100%. Tracked separately.
+
+| ID | Task | Done when | Who | Size | Needs | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| L-01 | Deploy to mainnet | Release hash matches the audited code and is published | Human | M | H-12 | Todo |  |
+| L-02 | Bring in 3 organizations | Multisig Admin, roles and arbiter confirmed for each | Human | L | L-01, V-06 | Todo |  |
+| L-03 | Complete 10 real orders each | 30 orders closed or settled | Human | L | L-02 | Todo |  |
+| L-04 | Measure against the PRD | Dispute rate and accounting results published | Human | S | L-03 | Todo |  |
+| L-05 | Decide what comes next | Continue, change or stop recorded in `Decision.md` | Human | S | L-04 | Todo |  |
+
+## How to update
+
+Applies to people, AI agents and Wave contributors.
+
+### In `proviso-contracts`
+
+1. Before starting, find your task. If none fits, add one at the end of the right phase with the next number.
+2. Change only your task's row, plus any new task you discovered.
+3. In the same pull request, set the status and add evidence:
+   - **Done:** every "Done when" condition is met. Add the PR link, test or document.
+   - **Doing:** part of the work is merged. Say what remains.
+   - **Blocked:** name what is blocking it.
+   - **Cut:** link the decision entry that removed it.
+4. Run `python3 scripts/roadmap.py --write` to refresh the totals.
+5. If two updates conflict, keep both task rows and run the command again.
+
+### In any other repo
+
+This file lives only in `proviso-contracts`. Open a small pull request there and put its link in yours:
+
+`Roadmap: S-05 https://github.com/<org>/proviso-contracts/pull/<number>`
+
+Merge the code first, then the roadmap update.
+
+### When nothing changes
+
+For a typo or similar small fix, write this in the pull request:
+
+`Roadmap: no change - <reason>`
+
+### Rules
+
+- Never mark a task Done because code was written. Its "Done when" must be true and checked.
+- AI must not mark a Human task Done. A maintainer does that.
+- Never delete a task or reuse its number. Mark it Cut.
+- If later work breaks a Done task, set it back to Doing and say why.
+- A change to a gate, or to what 100% means, needs a maintainer and a `Decision.md` entry.
+
+### What enforces this
+
+`scripts/roadmap.py` checks IDs, dependencies, evidence and totals. The `roadmap` workflow fails a pull request that skips the update. It becomes a real block only when it is a **required check** on `main` (part of P-10). It cannot tell whether a Done claim is true, so reviewers must check the evidence.

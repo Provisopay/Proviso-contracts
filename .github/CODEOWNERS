@@ -1,0 +1,14 @@
+# Replace @OWNER with the maintainer account or team (P-10).
+# Works only with branch protection that requires code owner review.
+/contracts/org/src/ @OWNER
+/spec/ @OWNER
+/deployments/ @OWNER
+/scripts/ @OWNER
+/docs/Constraints.md @OWNER
+/.github/ @OWNER
+/AGENTS.md @OWNER
+/CLAUDE.md @OWNER
+/scripts/roadmap.py @OWNER
+/Cargo.toml @OWNER
+/Cargo.lock @OWNER
+/contracts/org/Cargo.toml @OWNER

@@ -1,0 +1,179 @@
+{
+  "note": "Draft. Steps are added in C-04. Whole USDC, shared with the SDK mock.",
+  "start": {
+    "allocated": 1000,
+    "lines": [
+      {
+        "quantity": 10,
+        "unitPrice": 50
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "All 10 accepted",
+      "steps": [],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S02",
+      "title": "8 of 10 accepted, then closed after the deadline",
+      "steps": [],
+      "expect": {
+        "available": 600,
+        "reserved": 0,
+        "spent": 400,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S03",
+      "title": "Two deliveries: 4, then 6",
+      "steps": [],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S04",
+      "title": "All rejected, not contested, then closed",
+      "steps": [],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S05",
+      "title": "8 accepted, contested, arbiter decides 9, then closed",
+      "steps": [],
+      "expect": {
+        "available": 550,
+        "reserved": 0,
+        "spent": 450,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S06",
+      "title": "Receiver silent, escalated, arbiter decides 10",
+      "steps": [],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S07",
+      "title": "Order for 1,200 exceeds the budget",
+      "steps": [],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Pending"
+      }
+    },
+    {
+      "id": "S08",
+      "title": "Orders for 600 and 500 compete",
+      "steps": [],
+      "expect": {
+        "available": 400,
+        "reserved": 600,
+        "spent": 0,
+        "orderStatus": "Approved"
+      }
+    },
+    {
+      "id": "S09",
+      "title": "Seller declines",
+      "steps": [],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Cancelled"
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Late delivery refused, deadline extended, 10 accepted",
+      "steps": [],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S11",
+      "title": "Seller stops after 4 accepted",
+      "steps": [],
+      "expect": {
+        "available": 800,
+        "reserved": 0,
+        "spent": 200,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Payout cannot receive USDC, then fixed, 10 accepted",
+      "steps": [],
+      "expect": {
+        "available": 500,
+        "reserved": 0,
+        "spent": 500,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S13",
+      "title": "All accepted, then 100 refunded",
+      "steps": [],
+      "expect": {
+        "available": 600,
+        "reserved": 0,
+        "spent": 400,
+        "orderStatus": "Closed"
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Requester tries to approve own order",
+      "steps": [],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Pending"
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Fake delivery after the deadline refused, then closed",
+      "steps": [],
+      "expect": {
+        "available": 1000,
+        "reserved": 0,
+        "spent": 0,
+        "orderStatus": "Closed"
+      }
+    }
+  ]
+}
