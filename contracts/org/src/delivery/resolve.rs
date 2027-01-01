@@ -21,11 +21,13 @@ pub fn resolve(
     accepted: &Vec<u64>,
     ruling_hash: &BytesN<32>,
 ) -> Result<(), Error> {
-    // Authorize. A replacement arbiter counts only once the seller accepted it.
+    // Authorize. A replacement arbiter counts only once the seller accepted
+    // it. Membership is not rechecked here: an Admin could otherwise block a
+    // ruling by making the arbiter a member, and section 5.8 says nothing
+    // blocks resolution.
     arbiter.require_auth();
     let mut po = storage::po(env, po_id)?;
     roles::require_party(arbiter, &po.arbiter)?;
-    roles::require_not_member(env, arbiter)?;
 
     // Validate.
     let mut delivery = open_delivery(env, &po, DeliveryStatus::Escalated)?;

@@ -133,13 +133,13 @@ fn seller_or_arbiter_who_joins_the_organization_is_blocked() {
     f.deliver(po, &[10]);
     f.advance(INSPECTION_SECS);
     f.client().escalate(&f.seller, &po);
+    // Once escalated, the arbiter named on the order rules even if an Admin
+    // has since made them a member: nothing may block resolution (5.8).
     f.client()
         .set_member(&f.admin, &f.arbiter, &role::REQUESTER);
-    assert_err!(
-        f.client()
-            .try_resolve(&f.arbiter, &po, &f.quantities(&[10]), &f.hash(1)),
-        Error::RoleConflict
-    );
+    f.client()
+        .resolve(&f.arbiter, &po, &f.quantities(&[10]), &f.hash(1));
+    f.assert_budget(500, 0, 500);
 }
 
 #[test]

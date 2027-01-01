@@ -28,7 +28,7 @@ pub fn propose(env: &Env, caller: &Address, po_id: u64, arbiter: &Address) -> Re
 
     // Validate.
     require_open(po.status)?;
-    roles::check_outside_parties(env, &po.seller, arbiter)?;
+    roles::check_new_arbiter(env, &po.seller, arbiter)?;
 
     // Write, then emit.
     po.pending_arbiter = Some(arbiter.clone());
@@ -54,7 +54,7 @@ pub fn accept(env: &Env, seller: &Address, po_id: u64, arbiter: &Address) -> Res
         Some(pending) if pending == arbiter => {}
         _ => return Err(Error::ArbiterMismatch),
     }
-    roles::check_outside_parties(env, &po.seller, arbiter)?;
+    roles::check_new_arbiter(env, &po.seller, arbiter)?;
 
     // Write, then emit.
     po.arbiter = arbiter.clone();

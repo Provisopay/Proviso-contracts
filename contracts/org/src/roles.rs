@@ -97,6 +97,19 @@ pub fn live_approvals(env: &Env, po: &PurchaseOrder) -> u32 {
     count
 }
 
+/// A replacement arbiter: different from the seller, not the contract and
+/// not a member. The seller's own membership is not rechecked, so an Admin
+/// cannot block a replacement the seller wants.
+pub fn check_new_arbiter(env: &Env, seller: &Address, arbiter: &Address) -> Result<(), Error> {
+    if seller == arbiter {
+        return Err(Error::RoleConflict);
+    }
+    if *arbiter == env.current_contract_address() {
+        return Err(Error::InvalidAddress);
+    }
+    require_not_member(env, arbiter)
+}
+
 /// The caller must be exactly this party and must have signed.
 pub fn require_party(caller: &Address, party: &Address) -> Result<(), Error> {
     if caller == party {

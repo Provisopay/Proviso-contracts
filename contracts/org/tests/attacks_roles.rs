@@ -240,3 +240,31 @@ fn missing_signatures_are_refused_everywhere() {
     assert!(common::is_host_error(&c.try_set_frozen(&f.admin, &true)));
     assert_eq!(f.snapshot(), before);
 }
+
+/// An Admin cannot block a contested settlement by giving the arbiter or
+/// the seller a role after escalation (ARCHITECTURE.md 5.8).
+#[test]
+fn admin_cannot_block_a_ruling_with_a_role_grant() {
+    let f = Fixture::new();
+    let po = f.canonical_active();
+    // A second order, opened while the seller and arbiter are still outsiders.
+    let po2 = f.canonical_active();
+    f.deliver(po, &[10]);
+    f.review(po, &[2]);
+    f.client().escalate(&f.seller, &po);
+    f.client().set_member(&f.admin, &f.arbiter, &role::RECEIVER);
+    f.client().set_member(&f.admin, &f.seller, &role::REQUESTER);
+    // The ruling, the refund and the seller's close all still work.
+    f.client()
+        .resolve(&f.arbiter, &po, &f.quantities(&[7]), &f.hash(1));
+    // Both orders reserve 500; the ruling pays 350 of the first.
+    f.assert_budget(0, 650, 350);
+    f.client().refund(&f.seller, &po, &50);
+    f.client().seller_close(&f.seller, &po);
+    f.assert_budget(200, 500, 300);
+    // A replacement proposed for a member seller can still be accepted.
+    let new = Address::generate(&f.env);
+    f.client().propose_arbiter(&f.admin, &po2, &new);
+    f.client().accept_arbiter(&f.seller, &po2, &new);
+    assert_eq!(f.po(po2).arbiter, new);
+}

@@ -14,8 +14,9 @@ use crate::types::{Budget, Config, Delivery, PurchaseOrder, Treasury, Withdrawal
 pub const LEDGERS_PER_DAY: u32 = 17_280;
 /// Extend an entry when fewer than this many ledgers remain (about 60 days).
 pub const TTL_THRESHOLD: u32 = 60 * LEDGERS_PER_DAY;
-/// Extend an entry to this many ledgers (about 180 days; the network cap is
-/// 3,110,400).
+/// Extend an entry to this many ledgers (about 180 days, the network cap of
+/// 3,110,400). The host clamps a persistent extension to the cap instead of
+/// failing, so a lower cap after a network upgrade cannot block calls.
 pub const TTL_EXTEND_TO: u32 = 180 * LEDGERS_PER_DAY;
 
 #[contracttype]

@@ -188,3 +188,23 @@ fn reassign_receiver_on_closed_order_fails() {
         Error::PoNotFound
     );
 }
+
+/// After the deadline, an extension must reach the future, or delivery
+/// stays blocked while the event says otherwise.
+#[test]
+fn extension_must_be_in_the_future() {
+    let f = Fixture::new();
+    let po = f.active(&[(10, 50)]);
+    let old = f.po(po).delivery_deadline;
+    f.advance(DEADLINE_SECS + 10);
+    assert_err!(
+        f.client().try_extend_deadline(&f.finance, &po, &(old + 5)),
+        Error::InvalidTime
+    );
+    assert_err!(
+        f.client().try_extend_deadline(&f.finance, &po, &f.now()),
+        Error::InvalidTime
+    );
+    f.client().extend_deadline(&f.finance, &po, &(f.now() + 1));
+    f.deliver(po, &[1]);
+}

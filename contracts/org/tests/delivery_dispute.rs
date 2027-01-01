@@ -158,13 +158,11 @@ fn resolve_wrong_callers_and_states() {
             Error::NotAuthorized
         );
     }
-    // An arbiter who became a member cannot rule.
+    // An Admin cannot block the ruling by making the arbiter a member.
     f.client().set_member(&f.admin, &f.arbiter, &role::RECEIVER);
-    assert_err!(
-        f.client()
-            .try_resolve(&f.arbiter, &po, &f.quantities(&[9]), &f.hash(5)),
-        Error::RoleConflict
-    );
+    f.client()
+        .resolve(&f.arbiter, &po, &f.quantities(&[9]), &f.hash(5));
+    f.assert_budget(500, 50, 450);
 }
 
 // --- Raise acceptance ------------------------------------------------------
