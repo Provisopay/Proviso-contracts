@@ -50,7 +50,10 @@ pub fn submit(
     let mut accepted: Vec<u64> = Vec::new(env);
     for (i, line) in po.lines.iter().enumerate() {
         let claim = claimed.get(i as u32).ok_or(Error::InvalidQuantities)?;
-        let remaining = line.quantity.checked_sub(line.accepted).ok_or(Error::Overflow)?;
+        let remaining = line
+            .quantity
+            .checked_sub(line.accepted)
+            .ok_or(Error::Overflow)?;
         if claim > remaining {
             return Err(Error::InvalidQuantities);
         }

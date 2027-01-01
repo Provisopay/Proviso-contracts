@@ -31,8 +31,14 @@ pub fn refund(env: &Env, seller: &Address, po_id: u64, amount: i128) -> Result<(
     let mut budget = storage::budget(env, po.budget_id)?;
     let mut treasury = storage::treasury(env);
     budget.spent = budget.spent.checked_sub(amount).ok_or(Error::Overflow)?;
-    budget.available = budget.available.checked_add(amount).ok_or(Error::Overflow)?;
-    treasury.custody = treasury.custody.checked_add(amount).ok_or(Error::Overflow)?;
+    budget.available = budget
+        .available
+        .checked_add(amount)
+        .ok_or(Error::Overflow)?;
+    treasury.custody = treasury
+        .custody
+        .checked_add(amount)
+        .ok_or(Error::Overflow)?;
     po.refunded = po.refunded.checked_add(amount).ok_or(Error::Overflow)?;
 
     // Write state.

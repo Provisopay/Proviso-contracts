@@ -93,24 +93,24 @@ Build the money rules. All source files here are locked.
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
 | C-01 | Scaffold the repo | `make setup` and `make check` work from a clean clone and in CI | Maintainer | M | P-10 | Doing | Scaffold compiles and tests pass. Remaining: GitHub CI, WebAssembly build |
-| C-02 | Measure resource use early | Prototype with 10 lines and 5 approvals measured; line limit confirmed or lowered | Maintainer | M | C-01 | Todo |  |
-| C-03 | Freeze interface spec v1 | `spec/org.v1.json` approved; changes now need a decision entry | Maintainer | M | C-02 | Todo |  |
-| C-04 | Write shared scenario file | S01 to S15 in `scenarios.json` with expected balances | Open | S | C-03 | Doing | Expected balances drafted. Remaining: steps |
-| C-05 | Types, storage, events and errors | Round-trip and entry lifetime tests pass | Maintainer | M | C-03 | Doing | Types, keys, events and errors drafted. Event gaps closed (`docs/plans/event-and-data-gaps.md`). Remaining: storage helpers and tests |
-| C-06 | Roles and separation checks | Every forbidden role overlap has a failing-case test | Maintainer | M | C-05 | Todo |  |
-| C-07 | Deposit, withdrawal and reconcile | Two different people needed to withdraw; surplus credited correctly | Maintainer | M | C-06 | Todo |  |
-| C-08 | Budgets | Create, allocate and deallocate keep the accounting equations true | Maintainer | S | C-07 | Todo |  |
-| C-09 | Submit, approve, reject, cancel and reserve | Final approval reserves everything or changes nothing | Maintainer | L | C-08 | Todo |  |
-| C-10 | Acknowledge, decline, payout and extend deadline | Late acknowledgement fails; payout cannot be the contract | Maintainer | M | C-09 | Todo |  |
-| C-11 | Submit and review delivery, with `pay_accepted()` | 8 of 10 pays exactly 400; claims after the deadline fail | Maintainer | L | C-10 | Todo |  |
-| C-12 | Escalate, resolve, raise acceptance and drop dispute | Payment stays between accepted and claimed amounts | Maintainer | L | C-11 | Todo |  |
-| C-13 | Replace arbiter and receiver | Swapped arbiter proposal fails; separation rules rechecked | Maintainer | M | C-12 | Todo |  |
-| C-14 | Close, seller close and refund | Unpaid money returns; refunds cannot exceed payments | Maintainer | M | C-12 | Todo |  |
-| C-15 | Freeze | New activity stops; every settlement action still works | Maintainer | S | C-13, C-14 | Todo |  |
-| C-16 | Scenario tests | All 15 pass against the real contract | Open | M | C-04, C-15 | Todo |  |
-| C-17 | Randomized accounting and closing tests | Equations hold; buyer can always close if nothing is escalated | Maintainer | L | C-15 | Todo |  |
-| C-18 | Attack tests | Every attack listed in architecture section 9 has a test | Open | L | C-15 | Todo |  |
-| C-19 | Archived data recovery test | An expired order is restored and completed | Open | M | C-15 | Todo |  |
+| C-02 | Measure resource use early | Prototype with 10 lines and 5 approvals measured; line limit confirmed or lowered | Maintainer | M | C-01 | Doing | Real contract measured by `contracts/org/tests/limits.rs` (10 lines, 5 approvals, longest values, every event field) against Mainnet limits with 25% headroom required; `make limits` runs it in the Wasm VM. Remaining: the prototype measurement (PR for issue #11) and CI wiring |
+| C-03 | Freeze interface spec v1 | `spec/org.v1.json` approved; changes now need a decision entry | Maintainer | M | C-02 | Doing | `spec/org.v1.json` written from the built Wasm (39 functions, 92 entries); `make generate` reproduces it with the Stellar CLI. Remaining: maintainer approval |
+| C-04 | Write shared scenario file | S01 to S15 in `scenarios.json` with expected balances | Open | S | C-03 | Doing | Steps for S01 to S15 in `scenarios/scenarios.json`, replayed on the real contract by `tests/scenarios_*.rs`. Done once C-03 is approved |
+| C-05 | Types, storage, events and errors | Round-trip and entry lifetime tests pass | Maintainer | M | C-03 | Doing | Typed storage helpers extend lifetimes on every access (`storage.rs`); round trips in every test; lifetimes in `tests/archive.rs`. Done once C-03 is approved |
+| C-06 | Roles and separation checks | Every forbidden role overlap has a failing-case test | Maintainer | M | C-05 | Doing | `roles.rs`; failing cases in `tests/roles.rs` and `tests/attacks_roles.rs`. Done once C-03 is approved |
+| C-07 | Deposit, withdrawal and reconcile | Two different people needed to withdraw; surplus credited correctly | Maintainer | M | C-06 | Doing | `treasury/`; `tests/treasury.rs`. Done once C-03 is approved |
+| C-08 | Budgets | Create, allocate and deallocate keep the accounting equations true | Maintainer | S | C-07 | Doing | `budget/`, `org/`; `tests/budget.rs`, `tests/org.rs`. Done once C-03 is approved |
+| C-09 | Submit, approve, reject, cancel and reserve | Final approval reserves everything or changes nothing | Maintainer | L | C-08 | Doing | `order/submit.rs`, `order/approve.rs`, `order/cancel.rs`; `tests/order_submit.rs`, `tests/order_approve.rs`, `tests/order_cancel.rs`. Done once C-03 is approved |
+| C-10 | Acknowledge, decline, payout and extend deadline | Late acknowledgement fails; payout cannot be the contract | Maintainer | M | C-09 | Doing | `order/acknowledge.rs`, `order/amend.rs`; `tests/order_cancel.rs`, `tests/order_amend.rs`. Done once C-03 is approved |
+| C-11 | Submit and review delivery, with `pay_accepted()` | 8 of 10 pays exactly 400; claims after the deadline fail | Maintainer | L | C-10 | Doing | `payment/mod.rs`, `delivery/submit.rs`, `delivery/review.rs`; `tests/delivery_submit.rs`, `tests/delivery_review.rs`. Done once C-03 is approved |
+| C-12 | Escalate, resolve, raise acceptance and drop dispute | Payment stays between accepted and claimed amounts | Maintainer | L | C-11 | Doing | `delivery/escalate.rs`, `delivery/resolve.rs`, `delivery/raise.rs`; `tests/delivery_dispute.rs`. Done once C-03 is approved |
+| C-13 | Replace arbiter and receiver | Swapped arbiter proposal fails; separation rules rechecked | Maintainer | M | C-12 | Doing | `delivery/arbiter.rs`, `order/receiver.rs`; `tests/delivery_dispute.rs`, `tests/order_amend.rs`. Done once C-03 is approved |
+| C-14 | Close, seller close and refund | Unpaid money returns; refunds cannot exceed payments | Maintainer | M | C-12 | Doing | `order/close.rs`, `payment/refund.rs`; `tests/order_close.rs`, `tests/payment_refund.rs`. Done once C-03 is approved |
+| C-15 | Freeze | New activity stops; every settlement action still works | Maintainer | S | C-13, C-14 | Doing | `org/config.rs`; a frozen-case test in every function test file and `tests/invariants_liveness.rs`. Done once C-03 is approved |
+| C-16 | Scenario tests | All 15 pass against the real contract | Open | M | C-04, C-15 | Doing | `tests/scenarios_s01_s05.rs`, `scenarios_s06_s10.rs`, `scenarios_s11_s15.rs` replay `scenarios.json`; all 15 pass. Done once C-03 is approved |
+| C-17 | Randomized accounting and closing tests | Equations hold; buyer can always close if nothing is escalated | Maintainer | L | C-15 | Doing | Reference model `tests/common/model.rs`; `tests/invariants_accounting.rs` (contract vs model, 48 random sequences); `tests/invariants_liveness.rs` (every non-escalated state closes). Done once C-03 is approved |
+| C-18 | Attack tests | Every attack listed in architecture section 9 has a test | Open | L | C-15 | Doing | `tests/attacks_payment.rs`, `attacks_roles.rs`, `attacks_delivery.rs`: double payment, double approval, overflow, missing trustline, swapped arbiter, stale role, endless deliveries, self-payment, re-entrant token. Done once C-03 is approved |
+| C-19 | Archived data recovery test | An expired order is restored and completed | Open | M | C-15 | Doing | `tests/archive.rs`: expired order, delivery, budget, member and instance entries restored and the order completed; entries to restore listed there. Done once C-03 is approved |
 | C-20 | Repeatable build and published code hash | Two machines produce the same hash | Maintainer | M | C-15 | Todo |  |
 | C-21 | Testnet deployment | One command deploys and seeds; address and hash recorded | Maintainer | M | C-16, C-17, C-20 | Todo |  |
 

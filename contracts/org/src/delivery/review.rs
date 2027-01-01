@@ -34,14 +34,20 @@ pub fn review(
     // Calculate the delivery's new state.
     delivery.review_hash = Some(review_hash.clone());
     let all = accepted.len() == delivery.claimed.len()
-        && accepted.iter().zip(delivery.claimed.iter()).all(|(a, c)| a == c);
+        && accepted
+            .iter()
+            .zip(delivery.claimed.iter())
+            .all(|(a, c)| a == c);
     if all {
         delivery.status = DeliveryStatus::Final;
         delivery.contest_ends_at = None;
     } else {
         delivery.status = DeliveryStatus::Contestable;
-        delivery.contest_ends_at =
-            Some(now(env).checked_add(po.contest_secs).ok_or(Error::Overflow)?);
+        delivery.contest_ends_at = Some(
+            now(env)
+                .checked_add(po.contest_secs)
+                .ok_or(Error::Overflow)?,
+        );
     }
 
     // Write state, transfer and emit payment_made.

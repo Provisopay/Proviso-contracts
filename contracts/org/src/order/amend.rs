@@ -12,7 +12,12 @@ use crate::types::{role, PoStatus, MAX_DEADLINE_SECS};
 
 /// Finance gives the seller more time. Later only, and at most a year out.
 /// Needs no seller consent because it only helps the seller.
-pub fn extend_deadline(env: &Env, caller: &Address, po_id: u64, deadline: u64) -> Result<(), Error> {
+pub fn extend_deadline(
+    env: &Env,
+    caller: &Address,
+    po_id: u64,
+    deadline: u64,
+) -> Result<(), Error> {
     // Authorize.
     caller.require_auth();
     roles::require_role(env, caller, role::FINANCE)?;
@@ -22,7 +27,9 @@ pub fn extend_deadline(env: &Env, caller: &Address, po_id: u64, deadline: u64) -
     if po.status != PoStatus::Approved && po.status != PoStatus::Active {
         return Err(Error::WrongPoStatus);
     }
-    let latest = now(env).checked_add(MAX_DEADLINE_SECS).ok_or(Error::Overflow)?;
+    let latest = now(env)
+        .checked_add(MAX_DEADLINE_SECS)
+        .ok_or(Error::Overflow)?;
     if deadline <= po.delivery_deadline || deadline > latest {
         return Err(Error::InvalidTime);
     }

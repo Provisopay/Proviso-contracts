@@ -44,7 +44,9 @@ impl OrgContract {
         inspection_secs: u64,
         contest_secs: u64,
     ) {
-        if let Err(error) = org::config::init(&env, &admin, &token, &tiers, inspection_secs, contest_secs) {
+        if let Err(error) =
+            org::config::init(&env, &admin, &token, &tiers, inspection_secs, contest_secs)
+        {
             panic_with_error!(&env, error);
         }
     }

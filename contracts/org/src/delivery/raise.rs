@@ -14,7 +14,12 @@ use crate::roles;
 use crate::storage;
 use crate::types::{role, DeliveryStatus};
 
-pub fn raise_acceptance(env: &Env, caller: &Address, po_id: u64, accepted: &Vec<u64>) -> Result<(), Error> {
+pub fn raise_acceptance(
+    env: &Env,
+    caller: &Address,
+    po_id: u64,
+    accepted: &Vec<u64>,
+) -> Result<(), Error> {
     // Authorize.
     caller.require_auth();
     roles::require_role(env, caller, role::ADMIN)?;
@@ -29,7 +34,10 @@ pub fn raise_acceptance(env: &Env, caller: &Address, po_id: u64, accepted: &Vec<
     if accepted.len() != before.len() {
         return Err(Error::InvalidQuantities);
     }
-    let increase = accepted.iter().zip(before.iter()).any(|(new, old)| new > old);
+    let increase = accepted
+        .iter()
+        .zip(before.iter())
+        .any(|(new, old)| new > old);
     if !increase {
         return Err(Error::InvalidQuantities);
     }

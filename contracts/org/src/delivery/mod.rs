@@ -16,7 +16,11 @@ use crate::storage;
 use crate::types::{Delivery, DeliveryStatus, PoStatus, PurchaseOrder};
 
 /// The order's latest delivery, which must exist and have this status.
-pub fn open_delivery(env: &Env, po: &PurchaseOrder, status: DeliveryStatus) -> Result<Delivery, Error> {
+pub fn open_delivery(
+    env: &Env,
+    po: &PurchaseOrder,
+    status: DeliveryStatus,
+) -> Result<Delivery, Error> {
     require_status(po, PoStatus::Active)?;
     let delivery = last_delivery(env, po)?.ok_or(Error::DeliveryNotFound)?;
     if delivery.status != status {

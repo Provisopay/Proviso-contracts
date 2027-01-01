@@ -44,7 +44,11 @@ pub fn approvals_for(tiers: &Vec<Tier>, total: i128) -> Result<u32, Error> {
 }
 
 /// `now < approval_expires_at < delivery_deadline <= now + 365 days`.
-pub fn validate_times(env: &Env, approval_expires_at: u64, delivery_deadline: u64) -> Result<(), Error> {
+pub fn validate_times(
+    env: &Env,
+    approval_expires_at: u64,
+    delivery_deadline: u64,
+) -> Result<(), Error> {
     let now = now(env);
     let latest = now.checked_add(MAX_DEADLINE_SECS).ok_or(Error::Overflow)?;
     if approval_expires_at <= now

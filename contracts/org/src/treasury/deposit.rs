@@ -31,7 +31,10 @@ pub fn deposit(env: &Env, from: &Address, amount: i128) -> Result<(), Error> {
         .unallocated
         .checked_add(amount)
         .ok_or(Error::Overflow)?;
-    treasury.custody = treasury.custody.checked_add(amount).ok_or(Error::Overflow)?;
+    treasury.custody = treasury
+        .custody
+        .checked_add(amount)
+        .ok_or(Error::Overflow)?;
     storage::set_treasury(env, &treasury);
 
     // Transfer, then emit.
@@ -54,7 +57,9 @@ pub fn reconcile(env: &Env) -> Result<i128, Error> {
     let client = token_client(env)?;
     let balance = client.balance(&env.current_contract_address());
     let mut treasury = storage::treasury(env);
-    let surplus = balance.checked_sub(treasury.custody).ok_or(Error::Overflow)?;
+    let surplus = balance
+        .checked_sub(treasury.custody)
+        .ok_or(Error::Overflow)?;
     if surplus <= 0 {
         return Ok(0);
     }

@@ -29,7 +29,10 @@ pub fn release_unpaid(env: &Env, po: &PurchaseOrder) -> Result<(i128, Budget), E
         return Err(Error::Overflow);
     }
     budget.reserved = budget.reserved.checked_sub(unpaid).ok_or(Error::Overflow)?;
-    budget.available = budget.available.checked_add(unpaid).ok_or(Error::Overflow)?;
+    budget.available = budget
+        .available
+        .checked_add(unpaid)
+        .ok_or(Error::Overflow)?;
     Ok((unpaid, budget))
 }
 

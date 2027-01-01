@@ -52,8 +52,14 @@ pub fn approve(env: &Env, caller: &Address, po_id: u64) -> Result<(), Error> {
     if budget.available < po.total {
         return Err(Error::InsufficientBudget);
     }
-    budget.available = budget.available.checked_sub(po.total).ok_or(Error::Overflow)?;
-    budget.reserved = budget.reserved.checked_add(po.total).ok_or(Error::Overflow)?;
+    budget.available = budget
+        .available
+        .checked_sub(po.total)
+        .ok_or(Error::Overflow)?;
+    budget.reserved = budget
+        .reserved
+        .checked_add(po.total)
+        .ok_or(Error::Overflow)?;
     po.status = PoStatus::Approved;
 
     // Write, then emit.

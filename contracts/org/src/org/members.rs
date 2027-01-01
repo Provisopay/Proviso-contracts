@@ -10,7 +10,12 @@ use crate::types::role;
 
 /// Admin sets a member's roles. Zero roles removes the member. The last
 /// Admin can never lose the Admin role, including by their own call.
-pub fn set_member(env: &Env, caller: &Address, member: &Address, new_roles: u32) -> Result<(), Error> {
+pub fn set_member(
+    env: &Env,
+    caller: &Address,
+    member: &Address,
+    new_roles: u32,
+) -> Result<(), Error> {
     // Authorize.
     caller.require_auth();
     roles::require_role(env, caller, role::ADMIN)?;

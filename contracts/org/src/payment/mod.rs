@@ -72,10 +72,7 @@ pub fn pay_accepted(
             return Err(Error::InvalidQuantities);
         }
         let increase = new.checked_sub(old).ok_or(Error::Overflow)?;
-        let accepted = line
-            .accepted
-            .checked_add(increase)
-            .ok_or(Error::Overflow)?;
+        let accepted = line.accepted.checked_add(increase).ok_or(Error::Overflow)?;
         if accepted > line.quantity {
             return Err(Error::InvalidQuantities);
         }
@@ -97,7 +94,10 @@ pub fn pay_accepted(
     }
     budget.reserved = budget.reserved.checked_sub(amount).ok_or(Error::Overflow)?;
     budget.spent = budget.spent.checked_add(amount).ok_or(Error::Overflow)?;
-    treasury.custody = treasury.custody.checked_sub(amount).ok_or(Error::Overflow)?;
+    treasury.custody = treasury
+        .custody
+        .checked_sub(amount)
+        .ok_or(Error::Overflow)?;
     po.paid = po.paid.checked_add(amount).ok_or(Error::Overflow)?;
     if po.paid > po.total {
         return Err(Error::Overflow);

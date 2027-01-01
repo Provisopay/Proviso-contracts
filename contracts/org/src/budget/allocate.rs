@@ -34,8 +34,14 @@ pub fn allocate(env: &Env, caller: &Address, budget_id: u32, amount: i128) -> Re
         .unallocated
         .checked_sub(amount)
         .ok_or(Error::Overflow)?;
-    budget.allocated = budget.allocated.checked_add(amount).ok_or(Error::Overflow)?;
-    budget.available = budget.available.checked_add(amount).ok_or(Error::Overflow)?;
+    budget.allocated = budget
+        .allocated
+        .checked_add(amount)
+        .ok_or(Error::Overflow)?;
+    budget.available = budget
+        .available
+        .checked_add(amount)
+        .ok_or(Error::Overflow)?;
 
     // Write, then emit.
     storage::set_treasury(env, &treasury);
@@ -60,8 +66,14 @@ pub fn deallocate(env: &Env, caller: &Address, budget_id: u32, amount: i128) -> 
     }
 
     // Calculate: custody unchanged.
-    budget.available = budget.available.checked_sub(amount).ok_or(Error::Overflow)?;
-    budget.allocated = budget.allocated.checked_sub(amount).ok_or(Error::Overflow)?;
+    budget.available = budget
+        .available
+        .checked_sub(amount)
+        .ok_or(Error::Overflow)?;
+    budget.allocated = budget
+        .allocated
+        .checked_sub(amount)
+        .ok_or(Error::Overflow)?;
     treasury.unallocated = treasury
         .unallocated
         .checked_add(amount)
