@@ -70,7 +70,7 @@ Finish the decisions that everything else depends on.
 | P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Todo |  |
 | P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Todo |  |
 | P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Todo |  |
-| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. Remaining: license, code owners, branch protection, secret scanning, required checks |
+| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Remaining: license (P-09), name (P-08) |
 
 ## Phase 1: Validate demand
 
@@ -271,4 +271,4 @@ For a typo or similar small fix, write this in the pull request:
 
 ### What enforces this
 
-`scripts/roadmap.py` checks IDs, dependencies, evidence and totals. The `roadmap` workflow fails a pull request that skips the update. It becomes a real block only when it is a **required check** on `main` (part of P-10). It cannot tell whether a Done claim is true, so reviewers must check the evidence.
+`scripts/roadmap.py` checks IDs, dependencies, evidence and totals. The `roadmap` workflow fails a pull request that skips the update. It is a **required check** on `main` in all four repos (part of P-10). It cannot tell whether a Done claim is true, so reviewers must check the evidence.
