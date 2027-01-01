@@ -34,7 +34,7 @@ Money actions travel wallet → SDK → RPC → contract. The API is not in that
 | Repo | Owns | Publishes | Depends on |
 |---|---|---|---|
 | `proviso-contracts` | Org contract, tests, scenarios, deploy scripts | Wasm, its hash, interface spec | None |
-| `proviso-sdk` | Generated bindings, transaction helpers, types, event decoder, `examples/` | npm package `@proviso/sdk` (scope not yet reserved) | Contract spec, by release |
+| `proviso-sdk` | Generated bindings, transaction helpers, types, event decoder, `examples/` | npm package `@provisopay/sdk` (D-026; scope not yet reserved) | Contract spec, by release |
 | `proviso-api` | Indexer, private data, search, notifications | HTTP API, OpenAPI file | SDK |
 | `proviso-web` | User interface | Website | SDK, API |
 
