@@ -57,7 +57,7 @@ This does not block choosing a license. It must be solved before the web app is 
 - **US, "PROVISO", [97211789](https://tsdr.uspto.gov/statusview/sn97211789).** Owned by Delta Intelligent Building Technologies. Covers mobile software for setting up building controllers. Published for opposition on 2026-12-15, and already registered in Canada.
 - **UK, "Proviso IT", [UK00004378445](https://www.ipo.gov.uk/t-tmj/tm-journals/2026-021/UK00004378445.html).** Filed in April 2026 for IT support. Seen in search results only; the page would not open for me.
 
-Both are for different products, so this is a caution, not a clear conflict. The EU register was not checked. This is not legal advice: ask a trademark lawyer before launch.
+Both are for different products, so this looked like a caution, not a clear conflict. **Later the same day, a wider search found closer matches:** see [trademark-search.md](../research/trademark-search.md). This is not legal advice: ask a trademark lawyer before launch.
 
 **If you accept:** the SDK becomes `@provisopay/sdk`, because `proviso-sdk` is taken on npm. Consider registering provisopay.com soon.
 

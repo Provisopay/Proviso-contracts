@@ -29,8 +29,7 @@ Percentages count tasks, not effort. Most finished tasks so far are planning doc
 ## Start here
 
 1. **P-09:** add the Apache-2.0 `LICENSE` file to all four repos.
-2. **P-08:** search the EU trademark register.
-3. **P-06, P-07 and P-10:** the owner confirms these are done. That opens gate G1.
+2. **P-06, P-07, P-08 and P-10:** the owner confirms these are done. That opens gate G1.
 4. **V-01 and V-02:** start interviews now. They need no code.
 5. **C-01 and C-02:** finish CI, then test whether 10-line orders fit network limits.
 
@@ -68,9 +67,9 @@ Finish the decisions that everything else depends on.
 | P-05 | Write roadmap and its update check | Check script passes on this file | Maintainer | S | P-04 | Done | `ROADMAP.md`, `scripts/roadmap.py` |
 | P-06 | Review every entry in the decision log | Each is Accepted or Rejected, starting with D-002, D-003 and D-005 | Human | S | P-02 | Doing | Owner accepted all 26 on 2027-01-01, `docs/Decision.md`. Waiting for the owner to confirm this row |
 | P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Doing | Owner accepted all defaults on 2027-01-01, `docs/PRD.md` section 13. Waiting for the owner to confirm this row |
-| P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Doing | Name kept, Provisopay for packages and domain (D-026). Remaining: EU trademark register not searched |
+| P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Doing | Searches finished, `docs/research/trademark-search.md`. Closest match is Experian in Australia. Owner kept the name on 2027-01-01 knowing this. Waiting for the owner to confirm this row |
 | P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Doing | Apache-2.0 chosen (D-025). Remaining: owner adds `LICENSE` to all four repos |
-| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Remaining: `LICENSE` files (P-09), EU trademark search (P-08) |
+| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Remaining: `LICENSE` files (P-09) |
 
 ## Phase 1: Validate demand
 
@@ -216,7 +215,7 @@ Prove it is safe enough for real money.
 | H-06 | Incident and lost-key plan | Practiced once; contacts and steps written | Human | M | H-05 | Todo |  |
 | H-07 | Monitoring | Alerts tested for mismatch, lag, outage and failed jobs | Maintainer | M | A-12 | Todo |  |
 | H-08 | Speed check | 95% of changes appear within 15 seconds | Maintainer | S | U-16 | Todo |  |
-| H-09 | Legal approval, terms and privacy notice | Written approval for the pilot country | Human | L | V-04, V-07 | Todo |  |
+| H-09 | Legal approval, terms and privacy notice | Written approval for the pilot country, including the name (D-026) | Human | L | V-04, V-07 | Todo |  |
 | H-10 | Dependency and license review | No unresolved serious warning or incompatible license | Open | S | U-16, U-19 | Todo |  |
 | H-11 | Balance caps in the app | Deposits above the pilot cap are blocked in the app | Maintainer | S | U-05 | Todo |  |
 | H-12 | Mainnet go or no-go | All tasks above Done; decision recorded by a maintainer | Human | S | A-14, U-17, H-03, H-04, H-06, H-07, H-08, H-09, H-10, H-11 | Todo |  |
