@@ -12,7 +12,7 @@ The single record of what is done and what remains. **Every contribution must up
 <!-- progress:start -->
 | Phase | Done | Required | Ready |
 |---|---|---|---|
-| 0: Planning | 5 | 10 | 50% |
+| 0: Planning | 8 | 10 | 80% |
 | 1: Validate demand | 0 | 7 | 0% |
 | 2: Contract (`proviso-contracts`) | 0 | 21 | 0% |
 | 3: SDK (`proviso-sdk`) | 0 | 17 | 0% |
@@ -21,7 +21,7 @@ The single record of what is done and what remains. **Every contribution must up
 | 6: Web app (`proviso-web`) | 0 | 18 | 0% |
 | 7: Harden | 0 | 12 | 0% |
 | 8: Pilot | 0 | 5 | 0% |
-| **Readiness (Phases 0 to 7)** | **5** | **106** | **4%** |
+| **Readiness (Phases 0 to 7)** | **8** | **106** | **7%** |
 <!-- progress:end -->
 
 Percentages count tasks, not effort. Most finished tasks so far are planning documents. **The repos are scaffolds: folders, data models and placeholders. No feature works yet.**
@@ -29,9 +29,9 @@ Percentages count tasks, not effort. Most finished tasks so far are planning doc
 ## Start here
 
 1. **P-09:** add the Apache-2.0 `LICENSE` file to all four repos.
-2. **P-06, P-07, P-08 and P-10:** the owner confirms these are done. That opens gate G1.
-4. **V-01 and V-02:** start interviews now. They need no code.
-5. **C-01 and C-02:** finish CI, then test whether 10-line orders fit network limits.
+2. **P-10:** once the `LICENSE` files are in, the owner confirms this is done. That opens gate G1.
+3. **V-01 and V-02:** start interviews now. They need no code.
+4. **C-01 and C-02:** finish CI, then test whether 10-line orders fit network limits.
 
 **Longest chain:** repos → contract → SDK → testnet loop → API and web app → audit → go or no-go. The audit and interviews depend on other people, so arrange both early.
 
@@ -65,9 +65,9 @@ Finish the decisions that everything else depends on.
 | P-03 | Simulate budget and payment rules | 15 scenarios and random runs balance | Maintainer | S | P-02 | Done | `PRD.md` appendix A |
 | P-04 | Write agent rules and limits | Agent files and blacklist written | Maintainer | S | P-02 | Done | `AGENTS.md`, `CLAUDE.md`, `Constraints.md` |
 | P-05 | Write roadmap and its update check | Check script passes on this file | Maintainer | S | P-04 | Done | `ROADMAP.md`, `scripts/roadmap.py` |
-| P-06 | Review every entry in the decision log | Each is Accepted or Rejected, starting with D-002, D-003 and D-005 | Human | S | P-02 | Doing | Owner accepted all 26 on 2027-01-01, `docs/Decision.md`. Waiting for the owner to confirm this row. Evidence briefs for D-002, D-003 and D-005: [contracts PR 83](https://github.com/Provisopay/Proviso-contracts/pull/83) |
-| P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Doing | Owner accepted all defaults on 2027-01-01, `docs/PRD.md` section 13. Waiting for the owner to confirm this row |
-| P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Doing | Searches finished, `docs/research/trademark-search.md`. Closest match is Experian in Australia. Owner kept the name on 2027-01-01 knowing this. Waiting for the owner to confirm this row. Name availability report: [contracts PR 85](https://github.com/Provisopay/Proviso-contracts/pull/85) |
+| P-06 | Review every entry in the decision log | Each is Accepted or Rejected, starting with D-002, D-003 and D-005 | Human | S | P-02 | Done | Owner accepted all 26 on 2027-01-01, `docs/Decision.md`. Owner confirmed this task done on 2027-01-01. Evidence briefs for D-002, D-003 and D-005: [contracts PR 83](https://github.com/Provisopay/Proviso-contracts/pull/83) |
+| P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Done | Owner accepted all defaults on 2027-01-01, `docs/PRD.md` section 13. Owner confirmed this task done on 2027-01-01 |
+| P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Done | Searches finished, `docs/research/trademark-search.md`. Closest match is Experian in Australia. Owner kept the name on 2027-01-01 knowing this. Owner confirmed this task done on 2027-01-01. Name availability report: [contracts PR 85](https://github.com/Provisopay/Proviso-contracts/pull/85) |
 | P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Doing | Apache-2.0 chosen (D-025). Remaining: owner adds `LICENSE` to all four repos. License comparison: [contracts PR 84](https://github.com/Provisopay/Proviso-contracts/pull/84) |
 | P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Remaining: `LICENSE` files (P-09). Dependency and secret check script, not yet run in CI: [SDK PR 37](https://github.com/Provisopay/Proviso-sdk/pull/37) |
 
@@ -77,7 +77,7 @@ Find out whether anyone will use this before building the app. Runs alongside Ph
 
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
-| V-01 | Write interview questions | Covers USDC, approval habits, late payment and team size, without leading questions | Open | S | P-07 | Doing | Buyer and seller guides merged: [contracts PR 82](https://github.com/Provisopay/Proviso-contracts/pull/82), [contracts PR 81](https://github.com/Provisopay/Proviso-contracts/pull/81). Remaining: P-07 confirmed, then a maintainer checks the guides |
+| V-01 | Write interview questions | Covers USDC, approval habits, late payment and team size, without leading questions | Open | S | P-07 | Doing | Buyer and seller guides merged: [contracts PR 82](https://github.com/Provisopay/Proviso-contracts/pull/82), [contracts PR 81](https://github.com/Provisopay/Proviso-contracts/pull/81). Remaining: a maintainer checks the guides |
 | V-02 | Interview 10 organizations | 10 sets of notes; number willing to hold purchasing funds in USDC recorded | Human | L | V-01 | Todo |  |
 | V-03 | Interview 5 sellers | Notes cover value of a visible reserve, wallet use and arbitration on silence | Human | M | V-01 | Todo |  |
 | V-04 | Check law and tax in the first country | Written answers on escrow, money transmission and withholding tax | Human | M | P-07 | Doing | Question pack merged: [contracts PR 80](https://github.com/Provisopay/Proviso-contracts/pull/80). Remaining: written answers from an adviser |
