@@ -8,7 +8,7 @@
 #![allow(dead_code)]
 
 use super::json::{self, Json};
-use super::{outcome, Fixture, DEADLINE_SECS};
+use super::{outcome, Fixture, DEADLINE_SECS, START};
 use proviso_org::errors::Error;
 use proviso_org::types::{role, PoStatus, DAY_SECS};
 use soroban_sdk::{Address, Vec};
@@ -243,6 +243,61 @@ fn call(
     }
 }
 
+/// One line of the trace: what the contract did at one step. The SDK mock is
+/// compared against `scenarios/trace.json` step by step (S-12).
+fn record(
+    f: &Fixture,
+    step: usize,
+    po_id: u64,
+    result: &str,
+    seller_before: i128,
+    payout_before: i128,
+) -> String {
+    let b = f.budget();
+    let po = f.po(po_id);
+    let delivery = if po.delivery_count > 0 {
+        format!(
+            "{{\"number\":{},\"status\":\"{:?}\"}}",
+            po.delivery_count,
+            f.last_delivery_status(po_id)
+        )
+    } else {
+        "null".to_string()
+    };
+    let gain = f.balance(&f.seller) - seller_before + f.balance(&f.seller_payout) - payout_before;
+    format!(
+        "{{\"step\":{step},\"po\":{po_id},\"result\":\"{result}\",\"time\":{},\"available\":{},\"reserved\":{},\"spent\":{},\"orderStatus\":\"{:?}\",\"delivery\":{delivery},\"sellerGain\":{gain}}}",
+        f.now() - START,
+        b.available,
+        b.reserved,
+        b.spent,
+        po.status
+    )
+}
+
+/// Writes the trace when `PROVISO_TRACE_OUT` names a folder; otherwise compares
+/// it with the committed `scenarios/trace.json` when that file exists.
+fn check_trace(id: &str, records: &[String]) {
+    let text = format!("[{}]", records.join(","));
+    if let Ok(dir) = std::env::var("PROVISO_TRACE_OUT") {
+        std::fs::write(format!("{dir}/{id}.json"), &text).expect("write trace");
+        return;
+    }
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../scenarios/trace.json");
+    let Ok(committed) = std::fs::read_to_string(path) else {
+        return;
+    };
+    let doc = json::parse(&committed);
+    let recorded = doc
+        .get(id)
+        .unwrap_or_else(|| panic!("{id} is missing from scenarios/trace.json; regenerate it"));
+    let mine = json::parse(&text);
+    assert_eq!(
+        &mine, recorded,
+        "{id}: the contract no longer matches scenarios/trace.json; regenerate it with PROVISO_TRACE_OUT"
+    );
+}
+
 /// Run a scenario end to end and check its expected result.
 pub fn run(id: &str) -> Fixture {
     let doc = load();
@@ -258,6 +313,7 @@ pub fn run(id: &str) -> Fixture {
     let seller_before = f.balance(&f.seller);
     let payout_before = f.balance(&f.seller_payout);
     let s = scenario(&doc, id);
+    let mut records = std::vec::Vec::new();
     for (i, step) in s.array_of("steps").iter().enumerate() {
         let who = actor(&f, step.str_of("actor"));
         let action = step.str_of("action");
@@ -297,6 +353,14 @@ pub fn run(id: &str) -> Fixture {
             );
             f.asset_client().set_authorized(&payout, &true);
             f.check_invariants();
+            records.push(record(
+                &f,
+                i + 1,
+                po_id,
+                "transfer-failed",
+                seller_before,
+                payout_before,
+            ));
             continue;
         }
         match step
@@ -306,16 +370,27 @@ pub fn run(id: &str) -> Fixture {
             None => {
                 let result = call(&f, &who, action, args, &default_lines);
                 assert_eq!(result, Ok(()), "{label}: expected success");
+                records.push(record(&f, i + 1, po_id, "ok", seller_before, payout_before));
             }
             Some(expected) => {
                 let before = f.snapshot();
                 let result = call(&f, &who, action, args, &default_lines);
                 assert_eq!(result, Err(expected), "{label}: expected {expected:?}");
                 assert_eq!(f.snapshot(), before, "{label}: a failed call changed state");
+                let result = format!("error:{expected:?}");
+                records.push(record(
+                    &f,
+                    i + 1,
+                    po_id,
+                    &result,
+                    seller_before,
+                    payout_before,
+                ));
             }
         }
         f.check_invariants();
     }
+    check_trace(id, &records);
 
     let expect = s.get("expect").expect("expect");
     f.assert_budget(

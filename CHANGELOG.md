@@ -5,6 +5,7 @@ Notable changes to this repository. The format follows [Keep a Changelog](https:
 ## [Unreleased]
 
 ### Added
+- `scenarios/trace.json`: the contract's balances, status and result after every scenario step, recorded by the test runner with `PROVISO_TRACE_OUT` and checked on every run. The SDK mock's parity test reads it.
 - A fresh adversarial review of the money code found one access bug before merge: an Admin could block an arbiter's ruling by making the arbiter a member after escalation. `resolve` no longer rechecks membership; `extend_deadline` must now reach the future. Covered by `admin_cannot_block_a_ruling_with_a_role_grant` and `extension_must_be_in_the_future`.
 
 - Project scaffold: folders, data models, placeholders and CI checks. No feature works yet

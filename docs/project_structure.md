@@ -70,7 +70,8 @@ proviso-contracts/
 ├── spec/                          # LOCKED, frozen interface
 │   └── org.v1.json
 ├── scenarios/
-│   └── scenarios.json             # Shared with the SDK mock
+│   ├── scenarios.json             # Shared with the SDK mock
+│   └── trace.json                 # What the contract did at every step, for the mock's parity test
 ├── deployments/
 │   ├── testnet.json
 │   └── mainnet.json               # FORBIDDEN to AI
