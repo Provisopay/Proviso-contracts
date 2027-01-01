@@ -12,7 +12,7 @@ The single record of what is done and what remains. **Every contribution must up
 <!-- progress:start -->
 | Phase | Done | Required | Ready |
 |---|---|---|---|
-| 0: Planning | 8 | 10 | 80% |
+| 0: Planning | 10 | 10 | 100% |
 | 1: Validate demand | 0 | 7 | 0% |
 | 2: Contract (`proviso-contracts`) | 0 | 21 | 0% |
 | 3: SDK (`proviso-sdk`) | 0 | 17 | 0% |
@@ -21,17 +21,18 @@ The single record of what is done and what remains. **Every contribution must up
 | 6: Web app (`proviso-web`) | 0 | 18 | 0% |
 | 7: Harden | 0 | 12 | 0% |
 | 8: Pilot | 0 | 5 | 0% |
-| **Readiness (Phases 0 to 7)** | **8** | **106** | **7%** |
+| **Readiness (Phases 0 to 7)** | **10** | **106** | **9%** |
 <!-- progress:end -->
 
 Percentages count tasks, not effort. Most finished tasks so far are planning documents. **The repos are scaffolds: folders, data models and placeholders. No feature works yet.**
 
 ## Start here
 
-1. **P-09:** add the Apache-2.0 `LICENSE` file to all four repos.
-2. **P-10:** once the `LICENSE` files are in, the owner confirms this is done. That opens gate G1.
-3. **V-01 and V-02:** start interviews now. They need no code.
-4. **C-01 and C-02:** finish CI, then test whether 10-line orders fit network limits.
+Gate G1 is open, so contract feature code can start.
+
+1. **V-01 and V-02:** start interviews now. They need no code.
+2. **C-01:** build the contract for WebAssembly in CI.
+3. **C-03:** freeze the contract interface. That opens gate G2.
 
 **Longest chain:** repos → contract → SDK → testnet loop → API and web app → audit → go or no-go. The audit and interviews depend on other people, so arrange both early.
 
@@ -68,8 +69,8 @@ Finish the decisions that everything else depends on.
 | P-06 | Review every entry in the decision log | Each is Accepted or Rejected, starting with D-002, D-003 and D-005 | Human | S | P-02 | Done | Owner accepted all 26 on 2027-01-01, `docs/Decision.md`. Owner confirmed this task done on 2027-01-01. Evidence briefs for D-002, D-003 and D-005: [contracts PR 83](https://github.com/Provisopay/Proviso-contracts/pull/83) |
 | P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Done | Owner accepted all defaults on 2027-01-01, `docs/PRD.md` section 13. Owner confirmed this task done on 2027-01-01 |
 | P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Done | Searches finished, `docs/research/trademark-search.md`. Closest match is Experian in Australia. Owner kept the name on 2027-01-01 knowing this. Owner confirmed this task done on 2027-01-01. Name availability report: [contracts PR 85](https://github.com/Provisopay/Proviso-contracts/pull/85) |
-| P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Doing | Apache-2.0 chosen (D-025). Remaining: owner adds `LICENSE` to all four repos. License comparison: [contracts PR 84](https://github.com/Provisopay/Proviso-contracts/pull/84) |
-| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Remaining: `LICENSE` files (P-09). Dependency and secret check script, not yet run in CI: [SDK PR 37](https://github.com/Provisopay/Proviso-sdk/pull/37) |
+| P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Done | Apache-2.0 chosen (D-025). `LICENSE` added to all four repos: [contracts PR 89](https://github.com/Provisopay/Proviso-contracts/pull/89), [SDK PR 39](https://github.com/Provisopay/Proviso-sdk/pull/39), [API PR 29](https://github.com/Provisopay/Proviso-api/pull/29), [web PR 36](https://github.com/Provisopay/Proviso-web/pull/36). Owner confirmed this task done on 2027-01-01. License comparison: [contracts PR 84](https://github.com/Provisopay/Proviso-contracts/pull/84) |
+| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Done | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Owner confirmed this task done on 2027-01-01. Dependency and secret check script, not yet run in CI: [SDK PR 37](https://github.com/Provisopay/Proviso-sdk/pull/37) |
 
 ## Phase 1: Validate demand
 

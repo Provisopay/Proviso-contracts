@@ -27,4 +27,4 @@ make check
 
 ## License
 
-Apache-2.0 has been chosen (D-025), but the `LICENSE` file is not added yet. Do not accept outside contributions until it is.
+This project uses [Apache-2.0](LICENSE). Unless you say otherwise, contributions you submit are under the same license.
