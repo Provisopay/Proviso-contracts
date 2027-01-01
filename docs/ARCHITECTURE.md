@@ -374,9 +374,9 @@ A transfer can fail if the payout account has no USDC trustline or is not author
 
 ### 5.10 Events
 
-Names: `org_initialized`, `deposited`, `budget_created`, `budget_changed`, `withdrawal_requested`, `withdrawn`, `member_set`, `config_set`, `frozen_set`, `po_submitted`, `po_approved`, `po_reserved`, `po_rejected`, `po_cancelled`, `po_acknowledged`, `payout_set`, `delivery_submitted`, `delivery_reviewed`, `delivery_escalated`, `delivery_resolved`, `payment_made`, `deadline_extended`, `dispute_dropped`, `arbiter_proposed`, `arbiter_replaced`, `refunded`, `receiver_reassigned`, `po_closed`, `reconciled`.
+Names: `org_initialized`, `deposited`, `budget_created`, `budget_changed`, `withdrawal_requested`, `withdrawn`, `member_set`, `config_set`, `frozen_set`, `po_submitted`, `po_approved`, `po_reserved`, `po_rejected`, `po_cancelled`, `po_acknowledged`, `payout_set`, `delivery_submitted`, `delivery_reviewed`, `delivery_escalated`, `delivery_resolved`, `acceptance_raised`, `payment_made`, `deadline_extended`, `dispute_dropped`, `arbiter_proposed`, `arbiter_replaced`, `refunded`, `receiver_reassigned`, `po_closed`, `reconciled`.
 
-Each event carries a schema version and the affected IDs. Events that change money also carry the resulting budget balances, so the indexer can verify its own totals.
+Each event carries a schema version and the affected IDs. Events that change a budget also carry the balances they changed, so the indexer can verify its own totals. `payment_made` names the delivery it pays for. Accepted quantities in events are totals for that delivery, not increases.
 
 ### 5.11 Errors
 
@@ -439,12 +439,14 @@ If the arbiter is silent and both sides refuse all three, the contested money st
 
 | Table | Main columns |
 |---|---|
-| `orgs` | `contract_id` PK, `name`, `token`, `code_hash`, `created_ledger` |
+| `org_profiles` | `contract_id` PK, `name`, `registered_by`, `created_at` |
+| `budget_names` | (`contract_id`, `name_hash`) PK, `name`, `salt`, `created_by`, `created_at` |
+| `orgs` | `contract_id` PK, `token`, `code_hash`, `created_ledger` |
 | `users` | `id` PK, `address` unique, `email` nullable, `display_name` |
 | `sessions` | `token_hash` PK, `user_id`, `expires_at` |
 | `auth_challenges` | `nonce_hash` PK, `address`, `expires_at`, `used_at` |
 | `org_members` | (`contract_id`, `address`) PK, `roles` |
-| `budgets` | (`contract_id`, `budget_id`) PK, `name`, `allocated`, `available`, `reserved`, `spent`, `active` |
+| `budgets` | (`contract_id`, `budget_id`) PK, `name_hash`, `allocated`, `available`, `reserved`, `spent`, `active` |
 | `po_drafts` | `id` PK, `contract_id`, `metadata_hash` (unique per contract), `metadata` JSONB, `salt`, `created_by` |
 | `purchase_orders` | (`contract_id`, `po_id`) PK, `budget_id`, party addresses, `total`, `paid`, `status`, `deadline`, `metadata_hash` |
 | `po_lines` | (`contract_id`, `po_id`, `line_no`) PK, `quantity`, `unit_price`, `accepted` |
@@ -460,6 +462,8 @@ If the arbiter is silent and both sides refuse all three, the contested money st
 
 Store amounts as `NUMERIC(39,0)` and send them in JSON as strings. Only the indexer writes to chain-derived tables.
 
+Organization and budget names are private, so they live in `org_profiles` and `budget_names`. Chain-derived tables may reference private tables, never the reverse. Emptying them for a rebuild then leaves private data untouched. An organization's name has no on-chain proof, so never show it as verified.
+
 ### 7.3 Metadata fingerprint
 
 ```
@@ -468,6 +472,14 @@ metadata_hash = SHA-256( canonical_json({ version, salt, title, lines[].descript
 ```
 
 Use RFC 8785 canonical JSON and a random 32-byte salt. Without the salt, short descriptions could be guessed. Publish shared test vectors in `proviso-sdk`.
+
+Budget names use the same rules:
+
+```
+name_hash = SHA-256( canonical_json({ version, salt, name }) )
+```
+
+The API stores the name and salt and returns the hash. The SDK recalculates it before the user signs `create_budget`.
 
 ### 7.4 Indexer
 
@@ -488,6 +500,7 @@ REST under `/v1`. Main routes:
 POST /auth/challenge        POST /auth/token
 POST /orgs
 GET  /orgs/:id              GET  /orgs/:id/budgets
+POST /orgs/:id/budget-names
 POST /orgs/:id/drafts       GET  /orgs/:id/orders
 GET  /orgs/:id/orders/:po   GET  /orgs/:id/orders/:po/timeline
 POST /orgs/:id/documents    GET  /orgs/:id/documents/:doc/url

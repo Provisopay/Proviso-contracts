@@ -122,6 +122,8 @@ pub struct PoReserved {
     #[topic]
     pub budget_id: u32,
     pub amount: i128,
+    pub available: i128,
+    pub reserved: i128,
     pub version: u32,
 }
 
@@ -139,7 +141,11 @@ pub struct PoRejected {
 pub struct PoCancelled {
     #[topic]
     pub po_id: u64,
+    #[topic]
+    pub budget_id: u32,
     pub released: i128,
+    pub available: i128,
+    pub reserved: i128,
     pub version: u32,
 }
 
@@ -188,6 +194,7 @@ pub struct DeliveryReviewed {
     pub po_id: u64,
     #[topic]
     pub number: u32,
+    /// Total accepted per line for this delivery, not the increase.
     pub accepted: Vec<u64>,
     pub version: u32,
 }
@@ -209,6 +216,20 @@ pub struct DeliveryResolved {
     pub po_id: u64,
     #[topic]
     pub number: u32,
+    /// Total accepted per line for this delivery, not the increase.
+    pub accepted: Vec<u64>,
+    pub version: u32,
+}
+
+/// Admin accepted more of an escalated claim. Final if every line equals its claim.
+#[contractevent]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AcceptanceRaised {
+    #[topic]
+    pub po_id: u64,
+    #[topic]
+    pub number: u32,
+    /// Total accepted per line for this delivery, not the increase.
     pub accepted: Vec<u64>,
     pub version: u32,
 }
@@ -230,6 +251,8 @@ pub struct PaymentMade {
     pub po_id: u64,
     #[topic]
     pub budget_id: u32,
+    /// Delivery this payment is for.
+    pub number: u32,
     pub to: Address,
     pub amount: i128,
     pub reserved: i128,
@@ -282,7 +305,11 @@ pub struct ReceiverReassigned {
 pub struct PoClosed {
     #[topic]
     pub po_id: u64,
+    #[topic]
+    pub budget_id: u32,
     pub released: i128,
+    pub available: i128,
+    pub reserved: i128,
     pub version: u32,
 }
 

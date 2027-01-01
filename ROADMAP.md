@@ -96,7 +96,7 @@ Build the money rules. All source files here are locked.
 | C-02 | Measure resource use early | Prototype with 10 lines and 5 approvals measured; line limit confirmed or lowered | Maintainer | M | C-01 | Todo |  |
 | C-03 | Freeze interface spec v1 | `spec/org.v1.json` approved; changes now need a decision entry | Maintainer | M | C-02 | Todo |  |
 | C-04 | Write shared scenario file | S01 to S15 in `scenarios.json` with expected balances | Open | S | C-03 | Doing | Expected balances drafted. Remaining: steps |
-| C-05 | Types, storage, events and errors | Round-trip and entry lifetime tests pass | Maintainer | M | C-03 | Doing | Types, keys, events and errors drafted. Remaining: storage helpers and tests |
+| C-05 | Types, storage, events and errors | Round-trip and entry lifetime tests pass | Maintainer | M | C-03 | Doing | Types, keys, events and errors drafted. Event gaps closed (`docs/plans/event-and-data-gaps.md`). Remaining: storage helpers and tests |
 | C-06 | Roles and separation checks | Every forbidden role overlap has a failing-case test | Maintainer | M | C-05 | Todo |  |
 | C-07 | Deposit, withdrawal and reconcile | Two different people needed to withdraw; surplus credited correctly | Maintainer | M | C-06 | Todo |  |
 | C-08 | Budgets | Create, allocate and deallocate keep the accounting equations true | Maintainer | S | C-07 | Todo |  |
@@ -158,7 +158,7 @@ Store private details and make chain data easy to search. Starts only if V-07 sa
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
 | A-01 | Scaffold the repo | Setup, check, local database and CI work from a clean clone | Maintainer | M | V-07, S-16 | Doing | Folder structure and data models only. Remaining: local database setup, CI. Feature work waits for V-07 |
-| A-02 | Database tables and migrations | All architecture section 7.2 tables exist; clean install works | Maintainer | M | A-01 | Doing | Models drafted and loaded into PostgreSQL once. Remaining: review, first migration |
+| A-02 | Database tables and migrations | All architecture section 7.2 tables exist; clean install works | Maintainer | M | A-01 | Doing | Models drafted. Names moved to private tables on a branch (D-022). Remaining: merge, review, first migration |
 | A-03 | Wallet sign-in | Expired, reused and wrong-site challenges fail | Maintainer | L | A-02 | Todo |  |
 | A-04 | Access rules | Each role and order party tested, including denied cases | Maintainer | M | A-03 | Todo |  |
 | A-05 | Register organizations | Unknown code hash is refused | Open | S | A-04, S-08 | Todo |  |
