@@ -70,7 +70,7 @@ Finish the decisions that everything else depends on.
 | P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Todo |  |
 | P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Todo |  |
 | P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Todo |  |
-| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay. Remaining: code owners, branch protection, secret scanning, required checks |
+| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. Remaining: license, code owners, branch protection, secret scanning, required checks |
 
 ## Phase 1: Validate demand
 
@@ -158,7 +158,7 @@ Store private details and make chain data easy to search. Starts only if V-07 sa
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
 | A-01 | Scaffold the repo | Setup, check, local database and CI work from a clean clone | Maintainer | M | V-07, S-16 | Doing | Folder structure and data models only. Remaining: local database setup, CI. Feature work waits for V-07 |
-| A-02 | Database tables and migrations | All architecture section 7.2 tables exist; clean install works | Maintainer | M | A-01 | Doing | Models drafted. Names moved to private tables on a branch (D-022). Remaining: merge, review, first migration |
+| A-02 | Database tables and migrations | All architecture section 7.2 tables exist; clean install works | Maintainer | M | A-01 | Doing | Models drafted. Names moved to private tables (D-022, https://github.com/Provisopay/Proviso-api/pull/26). Remaining: review, first migration |
 | A-03 | Wallet sign-in | Expired, reused and wrong-site challenges fail | Maintainer | L | A-02 | Todo |  |
 | A-04 | Access rules | Each role and order party tested, including denied cases | Maintainer | M | A-03 | Todo |  |
 | A-05 | Register organizations | Unknown code hash is refused | Open | S | A-04, S-08 | Todo |  |

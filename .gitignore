@@ -8,3 +8,11 @@ secrets/
 .DS_Store
 target/
 test_snapshots/
+node_modules/
+build/
+dist/
+coverage/
+*.wasm
+*.js.map
+.idea/
+.vscode/
