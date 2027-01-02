@@ -19,33 +19,17 @@ jobs:
   # contract as native Rust only, so a change could pass every test and still
   # not build for the contract target.
   #
-  # Build method: plain cargo, not `stellar contract build` (the Makefile's
-  # `build` target). Reason: the CLI wraps a release cargo build of the cdylib
-  # crates for the wasm32 target, then post-processes the file (adds
-  # `contractmetav0` entries and runs wasm-opt by default; Stellar CLI
-  # reference, developers.stellar.org/docs/tools/cli, checked 2027-01-01).
-  # Installing a pinned CLI (v30.1.0, 2026-12-15, github.com/stellar/stellar-cli
-  # releases) means a 5-10 minute `cargo install` or an unverified tarball
-  # download on every run. Whether the contract compiles does not depend on
-  # that post-processing, so cargo is enough here. The size reported below is
-  # therefore the raw cargo output, a little larger than the CLI's optimized
-  # file; C-02 measures the deployable size with the CLI.
-  #
-  # Toolchain: `rustup toolchain install` with no arguments installs or
-  # updates the active toolchain named in rust-toolchain.toml, including its
-  # `targets` and `components` (rustup changelog 1.28.0, 2025-03-04; the
-  # runner ships rustup 1.29.x, runner-images Ubuntu 26.04 readme, image
-  # 20261220.41.1, checked 2027-01-01). The explicit `rustup target add` is a
-  # no-op when the file already added the target, and a guarantee when the
-  # runner's preinstalled toolchain lacks it (the runner image lists no wasm
-  # targets). rust-toolchain.toml says `channel = "stable"`; C-20 pins the
-  # exact version in that file, which this job then follows without change.
-  #
-  # Pins (GitHub API, checked 2027-01-01): actions/checkout v7.0.1 is commit
-  # 3d3c42e5aac5ba805825da76410c181273ba90b1 (2026-07-17); actions/cache
-  # v6.1.0 is commit 55cc8345863c7cc4c66a329aec7e433d2d1c52a9 (2026-06-23).
+  # This uses `stellar contract build`, not plain cargo. soroban-sdk 30 refuses
+  # to build for wasm without Stellar CLI 30 or newer, because the CLI finishes
+  # the contract's interface data after the compile.
   wasm:
     runs-on: ubuntu-latest
+    env:
+      # To upgrade, change both lines. The checksum is the `digest` GitHub shows
+      # for the release file: github.com/stellar/stellar-cli/releases
+      STELLAR_CLI: 30.1.0
+      STELLAR_CLI_SHA256: 3b63e324c205273d06bced9a629b8b797b39bd160c75badfc261cebf0fcba67b
+      STELLAR_NO_UPDATE_CHECK: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -55,45 +39,49 @@ jobs:
         run: |
           rustup toolchain install --no-self-update
           rustup target add wasm32v1-none
-          rustup show active-toolchain
           cargo --version
 
-      # Key on Cargo.lock and the toolchain file. A new stable release makes
-      # cargo rebuild anyway; the cache then only saves the registry fetch.
+      - name: Install the Stellar CLI
+        run: |
+          FILE="stellar-cli-$STELLAR_CLI-x86_64-unknown-linux-gnu.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o "$FILE" \
+            "https://github.com/stellar/stellar-cli/releases/download/v$STELLAR_CLI/$FILE"
+          echo "$STELLAR_CLI_SHA256  $FILE" | sha256sum --check --strict
+          mkdir stellar-cli
+          tar -xzf "$FILE" -C stellar-cli stellar
+          echo "$RUNNER_TEMP/stellar-cli" >> "$GITHUB_PATH"
+          ./stellar-cli/stellar --version
+
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
-            target
           key: wasm-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
           restore-keys: |
             wasm-${{ runner.os }}-
 
-      # The `testutils` feature of soroban-sdk is a dev-dependency only
-      # (contracts/org/Cargo.toml). `cargo build` never activates
-      # dev-dependencies, and with resolver 2 their features do not leak into
-      # the normal graph. This step proves it on every run. The cargo reference
-      # (commands/cargo-tree, checked 2027-01-01) says `cargo tree -e normal,build`
-      # is "a mostly equivalent overview of what `cargo build` does".
+      # soroban-sdk's `testutils` feature is for tests only. It must never reach
+      # the contract that gets deployed.
       - name: Check that test-only features stay out of the release build
         run: |
           cargo tree -p proviso-org --target wasm32v1-none -e normal,build \
             -f '{p} {f}' --locked > tree.txt
+          grep 'soroban-sdk v' tree.txt
           if grep -i testutils tree.txt; then
             echo "::error::testutils reached the wasm32v1-none release graph"
             exit 1
           fi
-          grep 'soroban-sdk' tree.txt | head -n 1
 
-      - name: Build the contract for wasm32v1-none
-        run: cargo build --release --target wasm32v1-none -p proviso-org --locked
+      - name: Build the contract
+        run: make build
 
       - name: Report the .wasm size
         run: |
           WASM=target/wasm32v1-none/release/proviso_org.wasm
-          test -f "$WASM"
+          test -s "$WASM"
           SIZE=$(stat -c %s "$WASM")
           echo "$WASM is $SIZE bytes"
           {
