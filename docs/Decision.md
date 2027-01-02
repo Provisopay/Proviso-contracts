@@ -48,6 +48,9 @@ Four were accepted with a follow-up:
 | D-024 | Money events carry balances directly | Accepted | Medium |
 | D-025 | Apache-2.0 license | Accepted | High |
 | D-026 | Proviso as the product, Provisopay for packages and domain | Accepted | Medium |
+| D-027 | Interface spec is generated from the built contract | Accepted | High |
+| D-028 | Limits test keeps 25% headroom on every network limit | Accepted | Medium |
+| D-029 | Seller may drop a contestable delivery | Accepted | Medium |
 
 ## Entries
 
@@ -211,8 +214,8 @@ Four were accepted with a follow-up:
 - **Update 2027-01-01, EU and wider search:** the risk is higher than first thought. Details and sources are in `research/trademark-search.md`. Experian holds "PROVISO" in Australia for electronic bank statements and financial data, which is close to our field. The EU register has two live "PROVISO" marks. "Provisopay" had no matches, but it contains "Proviso", so it does not remove the risk. The owner saw these findings and kept the name while building.
 
 ### D-027: The interface spec is the CLI's JSON of the contract spec entries
-- **Date / author:** 2027-01-01, agent
-- **Status:** Proposed
+- **Date / author:** 2027-01-01, agent. Accepted by the owner on 2027-01-02.
+- **Status:** Accepted
 - **Why:** `spec/org.v1.json` must be reproducible by one command and readable by the SDK generator. The Stellar CLI already prints the spec entries (`ScSpecEntry`) read from the Wasm as JSON with `contract info interface --output json`; the same entries drive `contract bindings typescript`, so one file serves both.
 - **Evidence:** `make generate` writes it; the first copy was produced from the same entries with `soroban-spec` and `serde_json` and has 39 functions, 92 entries.
 - **Rejected:** a hand-written interface document (drifts from the code); the raw XDR custom section (not readable in review).
@@ -220,8 +223,8 @@ Four were accepted with a follow-up:
 - **Revisit if:** the CLI changes its JSON shape between versions.
 
 ### D-028: Limits test requires 25% headroom on every Mainnet limit
-- **Date / author:** 2027-01-01, agent
-- **Status:** Proposed
+- **Date / author:** 2027-01-01, agent. Accepted by the owner on 2027-01-02.
+- **Status:** Accepted
 - **Why:** C-02 asks CI to fail when the largest order stops fitting or headroom drops below an agreed margin. The contract cannot be upgraded, so it must stay well under limits that the network can lower. The largest order today uses under 5% of every limit, so 25% costs nothing now and still catches a slow climb.
 - **Evidence:** `contracts/org/tests/limits.rs` output; `InvocationResourceLimits::mainnet()` in soroban-sdk 30.1.0 (snapshot of 2026-07-10).
 - **Rejected:** no margin (a network change could break deployed contracts with no warning); 50% (would refuse reasonable growth such as 10-line deliveries with long evidence).
@@ -229,8 +232,8 @@ Four were accepted with a follow-up:
 - **Revisit if:** Mainnet settings change, or a measured call passes 50%.
 
 ### D-029: The seller may drop a contestable delivery, not only an escalated one
-- **Date / author:** 2027-01-01, agent
-- **Status:** Proposed
+- **Date / author:** 2027-01-01, agent. Accepted by the owner on 2027-01-02.
+- **Status:** Accepted
 - **Why:** Architecture 5.7 lets a Contestable delivery become Final when "the window passes or the seller moves on". Submitting the next delivery is one way to move on; `drop_dispute` is the other, and it lets Finance close earlier than the window end without a fake delivery.
 - **Evidence:** Judgment; `tests/delivery_dispute.rs`.
 - **Rejected:** Escalated only (the seller would have to escalate first to give up, which wastes an arbiter step).
