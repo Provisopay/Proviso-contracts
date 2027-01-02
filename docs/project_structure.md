@@ -12,7 +12,7 @@ Where things go in each repo. The folders exist as a scaffold. Most files are pl
 ├── CLAUDE.md                      # Claude Code notes, imports AGENTS.md
 ├── README.md                      # What it is, one-command setup, demo
 ├── CONTRIBUTING.md
-├── LICENSE                        # Apache-2.0 (D-025). Not added yet
+├── LICENSE                        # Apache-2.0 (D-025)
 ├── .env.example                   # Names only, never real values
 ├── .github/
 │   ├── CODEOWNERS                 # Locked paths from Constraints.md

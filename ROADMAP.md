@@ -12,7 +12,7 @@ The single record of what is done and what remains. **Every contribution must up
 <!-- progress:start -->
 | Phase | Done | Required | Ready |
 |---|---|---|---|
-| 0: Planning | 5 | 10 | 50% |
+| 0: Planning | 10 | 10 | 100% |
 | 1: Validate demand | 0 | 7 | 0% |
 | 2: Contract (`proviso-contracts`) | 0 | 21 | 0% |
 | 3: SDK (`proviso-sdk`) | 0 | 17 | 0% |
@@ -21,18 +21,18 @@ The single record of what is done and what remains. **Every contribution must up
 | 6: Web app (`proviso-web`) | 0 | 18 | 0% |
 | 7: Harden | 0 | 12 | 0% |
 | 8: Pilot | 0 | 5 | 0% |
-| **Readiness (Phases 0 to 7)** | **5** | **106** | **4%** |
+| **Readiness (Phases 0 to 7)** | **10** | **106** | **9%** |
 <!-- progress:end -->
 
 Percentages count tasks, not effort. Most finished tasks so far are planning documents. **The repos are scaffolds: folders, data models and placeholders. No feature works yet.**
 
 ## Start here
 
-1. **P-09:** add the Apache-2.0 `LICENSE` file to all four repos.
-2. **P-08:** search the EU trademark register.
-3. **P-06, P-07 and P-10:** the owner confirms these are done. That opens gate G1.
-4. **V-01 and V-02:** start interviews now. They need no code.
-5. **C-01 and C-02:** finish CI, then test whether 10-line orders fit network limits.
+Gate G1 is open, so contract feature code can start.
+
+1. **V-01 and V-02:** start interviews now. They need no code.
+2. **C-01:** build the contract for WebAssembly in CI.
+3. **C-03:** freeze the contract interface. That opens gate G2.
 
 **Longest chain:** repos → contract → SDK → testnet loop → API and web app → audit → go or no-go. The audit and interviews depend on other people, so arrange both early.
 
@@ -66,11 +66,11 @@ Finish the decisions that everything else depends on.
 | P-03 | Simulate budget and payment rules | 15 scenarios and random runs balance | Maintainer | S | P-02 | Done | `PRD.md` appendix A |
 | P-04 | Write agent rules and limits | Agent files and blacklist written | Maintainer | S | P-02 | Done | `AGENTS.md`, `CLAUDE.md`, `Constraints.md` |
 | P-05 | Write roadmap and its update check | Check script passes on this file | Maintainer | S | P-04 | Done | `ROADMAP.md`, `scripts/roadmap.py` |
-| P-06 | Review every entry in the decision log | Each is Accepted or Rejected, starting with D-002, D-003 and D-005 | Human | S | P-02 | Doing | Owner accepted all 26 on 2027-01-01, `docs/Decision.md`. Waiting for the owner to confirm this row |
-| P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Doing | Owner accepted all defaults on 2027-01-01, `docs/PRD.md` section 13. Waiting for the owner to confirm this row |
-| P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Doing | Name kept, Provisopay for packages and domain (D-026). Remaining: EU trademark register not searched |
-| P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Doing | Apache-2.0 chosen (D-025). Remaining: owner adds `LICENSE` to all four repos |
-| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Doing | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Remaining: `LICENSE` files (P-09), EU trademark search (P-08) |
+| P-06 | Review every entry in the decision log | Each is Accepted or Rejected, starting with D-002, D-003 and D-005 | Human | S | P-02 | Done | Owner accepted all 26 on 2027-01-01, `docs/Decision.md`. Owner confirmed this task done on 2027-01-01. Evidence briefs for D-002, D-003 and D-005: [contracts PR 83](https://github.com/Provisopay/Proviso-contracts/pull/83) |
+| P-07 | Answer the open decisions in PRD section 13 | No default is left unconfirmed | Human | S | P-01 | Done | Owner accepted all defaults on 2027-01-01, `docs/PRD.md` section 13. Owner confirmed this task done on 2027-01-01 |
+| P-08 | Check the name | Domain, GitHub, npm and trademark searched; name kept or changed | Human | S | P-01 | Done | Searches finished, `docs/research/trademark-search.md`. Closest match is Experian in Australia. Owner kept the name on 2027-01-01 knowing this. Owner confirmed this task done on 2027-01-01. Name availability report: [contracts PR 85](https://github.com/Provisopay/Proviso-contracts/pull/85) |
+| P-09 | Choose a license | License chosen and accepted for outside contributions | Human | S | - | Done | Apache-2.0 chosen (D-025). `LICENSE` added to all four repos: [contracts PR 89](https://github.com/Provisopay/Proviso-contracts/pull/89), [SDK PR 39](https://github.com/Provisopay/Proviso-sdk/pull/39), [API PR 29](https://github.com/Provisopay/Proviso-api/pull/29), [web PR 36](https://github.com/Provisopay/Proviso-web/pull/36). Owner confirmed this task done on 2027-01-01. License comparison: [contracts PR 84](https://github.com/Provisopay/Proviso-contracts/pull/84) |
+| P-10 | Create the GitHub organization and first two repos | Docs in place; `main` protected; CODEOWNERS, secret scanning and required checks on | Human | M | P-06, P-08, P-09 | Done | All four repos pushed to github.com/Provisopay, with security policy, code of conduct and changelog. On all four: `main` protected, `check` and `roadmap` required, secret scanning and push protection on, mallison031 named in CODEOWNERS. Owner confirmed this task done on 2027-01-01. Dependency and secret check script, not yet run in CI: [SDK PR 37](https://github.com/Provisopay/Proviso-sdk/pull/37) |
 
 ## Phase 1: Validate demand
 
@@ -78,13 +78,13 @@ Find out whether anyone will use this before building the app. Runs alongside Ph
 
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
-| V-01 | Write interview questions | Covers USDC, approval habits, late payment and team size, without leading questions | Open | S | P-07 | Todo |  |
+| V-01 | Write interview questions | Covers USDC, approval habits, late payment and team size, without leading questions | Open | S | P-07 | Doing | Buyer and seller guides merged: [contracts PR 82](https://github.com/Provisopay/Proviso-contracts/pull/82), [contracts PR 81](https://github.com/Provisopay/Proviso-contracts/pull/81). Remaining: a maintainer checks the guides |
 | V-02 | Interview 10 organizations | 10 sets of notes; number willing to hold purchasing funds in USDC recorded | Human | L | V-01 | Todo |  |
 | V-03 | Interview 5 sellers | Notes cover value of a visible reserve, wallet use and arbitration on silence | Human | M | V-01 | Todo |  |
-| V-04 | Check law and tax in the first country | Written answers on escrow, money transmission and withholding tax | Human | M | P-07 | Todo |  |
-| V-05 | Test cashing out USDC in the first country | A real small conversion completed, with cost and time recorded | Human | S | P-07 | Todo |  |
-| V-06 | Find a credible arbiter | One organization agrees in writing to act in the pilot | Human | M | V-04 | Todo |  |
-| V-07 | Decide: continue, change or stop | Decision recorded in `Decision.md` against the PRD stop signal | Human | S | V-02, V-03, V-04, V-05 | Todo |  |
+| V-04 | Check law and tax in the first country | Written answers on escrow, money transmission and withholding tax | Human | M | P-07 | Doing | Question pack merged: [contracts PR 80](https://github.com/Provisopay/Proviso-contracts/pull/80). Remaining: written answers from an adviser |
+| V-05 | Test cashing out USDC in the first country | A real small conversion completed, with cost and time recorded | Human | S | P-07 | Doing | Test protocol merged: [contracts PR 79](https://github.com/Provisopay/Proviso-contracts/pull/79). Remaining: a person runs one real small conversion |
+| V-06 | Find a credible arbiter | One organization agrees in writing to act in the pilot | Human | M | V-04 | Doing | Criteria and outreach pack merged: [contracts PR 78](https://github.com/Provisopay/Proviso-contracts/pull/78). Remaining: contact candidates and get a written agreement |
+| V-07 | Decide: continue, change or stop | Decision recorded in `Decision.md` against the PRD stop signal | Human | S | V-02, V-03, V-04, V-05 | Doing | Scoring script merged: [contracts PR 77](https://github.com/Provisopay/Proviso-contracts/pull/77). Remaining: the interviews and the decision |
 
 ## Phase 2: Contract (`proviso-contracts`)
 
@@ -93,9 +93,9 @@ Build the money rules. All source files here are locked.
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
 | C-01 | Scaffold the repo | `make setup` and `make check` work from a clean clone and in CI | Maintainer | M | P-10 | Doing | Scaffold compiles and tests pass. Remaining: GitHub CI, WebAssembly build |
-| C-02 | Measure resource use early | Prototype with 10 lines and 5 approvals measured; line limit confirmed or lowered | Maintainer | M | C-01 | Todo |  |
+| C-02 | Measure resource use early | Prototype with 10 lines and 5 approvals measured; line limit confirmed or lowered | Maintainer | M | C-01 | Doing | Measured in the Soroban Wasm VM: 10 lines and 5 approvals use under 5% of every limit, so the limit stays at 10: [contracts PR 75](https://github.com/Provisopay/Proviso-contracts/pull/75). Remaining: C-01; repeat against a network with the real contract |
 | C-03 | Freeze interface spec v1 | `spec/org.v1.json` approved; changes now need a decision entry | Maintainer | M | C-02 | Todo |  |
-| C-04 | Write shared scenario file | S01 to S15 in `scenarios.json` with expected balances | Open | S | C-03 | Doing | Expected balances drafted. Remaining: steps |
+| C-04 | Write shared scenario file | S01 to S15 in `scenarios.json` with expected balances | Open | S | C-03 | Doing | Steps and balances written and checked for S01 to S15: [contracts PR 76](https://github.com/Provisopay/Proviso-contracts/pull/76). Remaining: confirm against the frozen interface (C-03) |
 | C-05 | Types, storage, events and errors | Round-trip and entry lifetime tests pass | Maintainer | M | C-03 | Doing | Types, keys, events and errors drafted. Event gaps closed (`docs/plans/event-and-data-gaps.md`). Remaining: storage helpers and tests |
 | C-06 | Roles and separation checks | Every forbidden role overlap has a failing-case test | Maintainer | M | C-05 | Todo |  |
 | C-07 | Deposit, withdrawal and reconcile | Two different people needed to withdraw; surplus credited correctly | Maintainer | M | C-06 | Todo |  |
@@ -108,7 +108,7 @@ Build the money rules. All source files here are locked.
 | C-14 | Close, seller close and refund | Unpaid money returns; refunds cannot exceed payments | Maintainer | M | C-12 | Todo |  |
 | C-15 | Freeze | New activity stops; every settlement action still works | Maintainer | S | C-13, C-14 | Todo |  |
 | C-16 | Scenario tests | All 15 pass against the real contract | Open | M | C-04, C-15 | Todo |  |
-| C-17 | Randomized accounting and closing tests | Equations hold; buyer can always close if nothing is escalated | Maintainer | L | C-15 | Todo |  |
+| C-17 | Randomized accounting and closing tests | Equations hold; buyer can always close if nothing is escalated | Maintainer | L | C-15 | Doing | Reference accounting model and its random tests merged: [contracts PR 74](https://github.com/Provisopay/Proviso-contracts/pull/74). Remaining: compare the real contract with it, and the closing tests |
 | C-18 | Attack tests | Every attack listed in architecture section 9 has a test | Open | L | C-15 | Todo |  |
 | C-19 | Archived data recovery test | An expired order is restored and completed | Open | M | C-15 | Todo |  |
 | C-20 | Repeatable build and published code hash | Two machines produce the same hash | Maintainer | M | C-15 | Todo |  |
@@ -122,15 +122,15 @@ Give the app and contributors one safe way in.
 |---|---|---|---|---|---|---|---|
 | S-01 | Scaffold the repo | `pnpm setup:dev` and `pnpm check` work from a clean clone and in CI | Maintainer | M | P-10 | Doing | Scaffold passes `pnpm check`. Remaining: GitHub CI |
 | S-02 | Generate bindings | CI fails if output differs from the pinned spec | Maintainer | M | S-01, C-03 | Todo |  |
-| S-03 | Amount conversion | Text and `bigint` convert both ways with no rounding | Open | S | S-01 | Todo |  |
+| S-03 | Amount conversion | Text and `bigint` convert both ways with no rounding | Open | S | S-01 | Doing | Merged: [SDK PR 36](https://github.com/Provisopay/Proviso-sdk/pull/36). Remaining: S-01 |
 | S-04 | Mock client | Runs S01 to S15 in memory with the frozen interface | Maintainer | L | S-02, C-04 | Todo |  |
-| S-05 | Plain-language errors | Every error number has a message and a next step | Open | M | S-02 | Todo |  |
+| S-05 | Plain-language errors | Every error number has a message and a next step | Open | M | S-02 | Doing | Text for every current error number merged: [SDK PR 38](https://github.com/Provisopay/Proviso-sdk/pull/38). Remaining: check against the frozen interface (S-02) |
 | S-06 | Event decoding | Every event decodes; unknown versions fail clearly | Open | M | S-02 | Todo |  |
-| S-07 | Private-details fingerprint | Shared test vectors published and passing | Maintainer | M | S-01 | Todo |  |
-| S-08 | Genuine-contract, token and payout checks | Wrong hash, unknown token and missing trustline are all caught | Maintainer | M | S-02 | Todo |  |
-| S-09 | Build, sign and track transactions | Unknown results are looked up by hash and never resent | Maintainer | L | S-02 | Todo |  |
-| S-10 | Restore archived entries | SDK restores and retries after asking the user | Maintainer | M | S-09, C-19 | Todo |  |
-| S-11 | Photo evidence adapter | Produces a stable file hash and a viewable record | Open | S | S-01 | Todo |  |
+| S-07 | Private-details fingerprint | Shared test vectors published and passing | Maintainer | M | S-01 | Doing | Hash and shared test vectors merged: [SDK PR 35](https://github.com/Provisopay/Proviso-sdk/pull/35). Remaining: S-01; check the vectors in the API and web |
+| S-08 | Genuine-contract, token and payout checks | Wrong hash, unknown token and missing trustline are all caught | Maintainer | M | S-02 | Doing | All three checks merged: [SDK PR 30](https://github.com/Provisopay/Proviso-sdk/pull/30), [SDK PR 29](https://github.com/Provisopay/Proviso-sdk/pull/29), [SDK PR 28](https://github.com/Provisopay/Proviso-sdk/pull/28). Remaining: publish the release hash list, export the checks, S-02 |
+| S-09 | Build, sign and track transactions | Unknown results are looked up by hash and never resent | Maintainer | L | S-02 | Doing | Build, submit and track merged: [SDK PR 33](https://github.com/Provisopay/Proviso-sdk/pull/33), [SDK PR 32](https://github.com/Provisopay/Proviso-sdk/pull/32). Remaining: export them and replace the placeholders in `src/tx/index.ts`, store `firstSentAt` with each hash, add a time limit to each lookup, try on testnet, S-02 |
+| S-10 | Restore archived entries | SDK restores and retries after asking the user | Maintainer | M | S-09, C-19 | Doing | Restore flow merged, tested with fixtures: [SDK PR 31](https://github.com/Provisopay/Proviso-sdk/pull/31). Remaining: export it, try on a real archived entry (C-19) |
+| S-11 | Photo evidence adapter | Produces a stable file hash and a viewable record | Open | S | S-01 | Doing | Merged: [SDK PR 34](https://github.com/Provisopay/Proviso-sdk/pull/34). Remaining: export it, S-01 |
 | S-12 | Mock and contract agree | Same scenarios give the same balances, states and errors | Open | M | S-04, C-16 | Todo |  |
 | S-13 | Full purchase in one command | `examples/full-loop.ts` passes on testnet: 600 available, 0 reserved, 400 spent | Maintainer | M | S-08, S-09, C-21 | Todo |  |
 | S-14 | Demo screen | Shows budget totals changing through the loop | Open | M | S-13 | Todo |  |
@@ -146,8 +146,8 @@ Bring in contributors once there is something real to show.
 |---|---|---|---|---|---|---|---|
 | W-01 | README and short demo video | Shows 8 of 10 items accepted and the remainder returned | Maintainer | S | S-14 | Todo |  |
 | W-02 | Clean-clone test | Someone outside the project sets up both repos with one command each | Human | S | S-15 | Todo |  |
-| W-03 | Check live Wave rules | Limits, dates and identity checks confirmed | Human | S | W-01 | Todo |  |
-| W-04 | Write the first 10 issues | Each uses the template and fits in one week | Maintainer | M | W-03 | Todo |  |
+| W-03 | Check live Wave rules | Limits, dates and identity checks confirmed | Human | S | W-01 | Doing | Rules guide merged: [contracts PR 72](https://github.com/Provisopay/Proviso-contracts/pull/72). Remaining: a person confirms the live limits and dates before the Wave |
+| W-04 | Write the first 10 issues | Each uses the template and fits in one week | Maintainer | M | W-03 | Doing | Triage and review guide merged: [contracts PR 70](https://github.com/Provisopay/Proviso-contracts/pull/70). Remaining: choose the first 10 issues |
 | W-05 | Apply with the first two repos | Application sent after W-01, W-02 and W-04; result recorded | Human | S | W-01, W-02, W-04 | Todo |  |
 | W-06 | Run the first Wave | Every submitted PR reviewed before the Wave closes | Human | L | W-05 | Todo |  |
 | W-07 | Review the first Wave | Lessons recorded; issue cap for the next Wave set | Human | S | W-06 | Todo |  |
@@ -182,7 +182,7 @@ Let a non-technical person complete a purchase.
 
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
-| U-01 | Reconsider Next.js, then scaffold | D-014 settled; setup, check and CI work | Maintainer | M | V-07, S-16 | Doing | Folder structure only, using Next.js provisionally. Remaining: settle D-014, CI. Feature work waits for V-07 |
+| U-01 | Reconsider Next.js, then scaffold | D-014 settled; setup, check and CI work | Maintainer | M | V-07, S-16 | Doing | Folder structure only, using Next.js provisionally. Remaining: settle D-014, CI. Feature work waits for V-07. Next.js and Vite comparison merged, recommends Vite: [web PR 35](https://github.com/Provisopay/Proviso-web/pull/35). The owner has not decided |
 | U-02 | Wallet connection and sign-in | Switching account clears the old session and data | Maintainer | M | U-01, A-03 | Todo |  |
 | U-03 | Transaction progress | All states in flow section 11 shown, including Unknown | Maintainer | M | U-01, S-09 | Todo |  |
 | U-04 | Organization setup and settings | People, roles, tiers, windows and freeze work | Open | L | U-02, U-03, A-05 | Todo |  |
@@ -208,16 +208,16 @@ Prove it is safe enough for real money.
 
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
-| H-01 | Threat review | Each row in architecture section 8 has a test or an accepted risk | Maintainer | M | U-16, A-12 | Todo |  |
+| H-01 | Threat review | Each row in architecture section 8 has a test or an accepted risk | Maintainer | M | U-16, A-12 | Doing | Threat map merged: [contracts PR 69](https://github.com/Provisopay/Proviso-contracts/pull/69). Remaining: the owner settles its 18 gaps and 15 open risks |
 | H-02 | Independent contract audit | Report received for the exact release code | Human | L | C-17, C-18, C-20, H-01 | Todo |  |
 | H-03 | Fix and recheck audit findings | No open critical or high finding | Maintainer | L | H-02 | Todo |  |
 | H-04 | Security test of API and web app | No open critical or high finding | Human | L | H-01 | Todo |  |
-| H-05 | Practice moving to a new contract | Freeze, settle and move completed on testnet using a written guide | Maintainer | M | C-21, U-16 | Todo |  |
-| H-06 | Incident and lost-key plan | Practiced once; contacts and steps written | Human | M | H-05 | Todo |  |
+| H-05 | Practice moving to a new contract | Freeze, settle and move completed on testnet using a written guide | Maintainer | M | C-21, U-16 | Doing | Written guide merged: [contracts PR 68](https://github.com/Provisopay/Proviso-contracts/pull/68). Remaining: practice it on testnet |
+| H-06 | Incident and lost-key plan | Practiced once; contacts and steps written | Human | M | H-05 | Doing | Plan merged: [contracts PR 67](https://github.com/Provisopay/Proviso-contracts/pull/67). Remaining: fill in contacts and practice it once |
 | H-07 | Monitoring | Alerts tested for mismatch, lag, outage and failed jobs | Maintainer | M | A-12 | Todo |  |
 | H-08 | Speed check | 95% of changes appear within 15 seconds | Maintainer | S | U-16 | Todo |  |
-| H-09 | Legal approval, terms and privacy notice | Written approval for the pilot country | Human | L | V-04, V-07 | Todo |  |
-| H-10 | Dependency and license review | No unresolved serious warning or incompatible license | Open | S | U-16, U-19 | Todo |  |
+| H-09 | Legal approval, terms and privacy notice | Written approval for the pilot country, including the name (D-026) | Human | L | V-04, V-07 | Doing | Draft for a lawyer merged, not for publication: [contracts PR 65](https://github.com/Provisopay/Proviso-contracts/pull/65). Remaining: written legal approval |
+| H-10 | Dependency and license review | No unresolved serious warning or incompatible license | Open | S | U-16, U-19 | Doing | Review script merged: [contracts PR 66](https://github.com/Provisopay/Proviso-contracts/pull/66). First run on 2027-01-01 reported 38 serious findings, mostly in the web wallet kit. Remaining: resolve them |
 | H-11 | Balance caps in the app | Deposits above the pilot cap are blocked in the app | Maintainer | S | U-05 | Todo |  |
 | H-12 | Mainnet go or no-go | All tasks above Done; decision recorded by a maintainer | Human | S | A-14, U-17, H-03, H-04, H-06, H-07, H-08, H-09, H-10, H-11 | Todo |  |
 
