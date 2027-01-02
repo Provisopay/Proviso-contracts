@@ -14,25 +14,25 @@ The single record of what is done and what remains. **Every contribution must up
 |---|---|---|---|
 | 0: Planning | 10 | 10 | 100% |
 | 1: Validate demand | 0 | 7 | 0% |
-| 2: Contract (`proviso-contracts`) | 0 | 21 | 0% |
-| 3: SDK (`proviso-sdk`) | 0 | 17 | 0% |
+| 2: Contract (`proviso-contracts`) | 19 | 21 | 90% |
+| 3: SDK (`proviso-sdk`) | 7 | 17 | 41% |
 | 4: Drips Wave | 0 | 7 | 0% |
 | 5: API (`proviso-api`) | 0 | 14 | 0% |
 | 6: Web app (`proviso-web`) | 0 | 18 | 0% |
 | 7: Harden | 0 | 12 | 0% |
 | 8: Pilot | 0 | 5 | 0% |
-| **Readiness (Phases 0 to 7)** | **10** | **106** | **9%** |
+| **Readiness (Phases 0 to 7)** | **36** | **106** | **33%** |
 <!-- progress:end -->
 
-Percentages count tasks, not effort. Most finished tasks so far are planning documents. **The repos are scaffolds: folders, data models and placeholders. No feature works yet.**
+Percentages count tasks, not effort. **The contract and the SDK work in tests, and one full purchase ran on testnet. Nothing has been audited, and no outside person has used it.** The API and web app on `main` are scaffolds.
 
 ## Start here
 
-Gate G1 is open, so contract feature code can start.
+Gates G1 and G2 are open. The contract interface is frozen: a change to it needs a decision entry.
 
 1. **V-01 and V-02:** start interviews now. They need no code.
-2. **C-01:** build the contract for WebAssembly in CI.
-3. **C-03:** freeze the contract interface. That opens gate G2.
+2. **C-20:** get the same release hash on a second machine, then publish it.
+3. **C-21:** deploy and seed testnet with one command. With S-08 and S-09 it finishes S-13, which opens gate G3.
 
 **Longest chain:** repos → contract → SDK → testnet loop → API and web app → audit → go or no-go. The audit and interviews depend on other people, so arrange both early.
 
@@ -92,26 +92,26 @@ Build the money rules. All source files here are locked.
 
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
-| C-01 | Scaffold the repo | `make setup` and `make check` work from a clean clone and in CI | Maintainer | M | P-10 | Doing | Scaffold compiles and tests pass. Remaining: GitHub CI, WebAssembly build |
-| C-02 | Measure resource use early | Prototype with 10 lines and 5 approvals measured; line limit confirmed or lowered | Maintainer | M | C-01 | Doing | Real contract measured by `contracts/org/tests/limits.rs` (10 lines, 5 approvals, longest values, every event field) against Mainnet limits with 25% headroom required; `make limits` runs it in the Wasm VM. Prototype measured in [contracts PR 75](https://github.com/Provisopay/Proviso-contracts/pull/75): under 5% of every limit. Remaining: C-01 and CI wiring |
-| C-03 | Freeze interface spec v1 | `spec/org.v1.json` approved; changes now need a decision entry | Maintainer | M | C-02 | Doing | `spec/org.v1.json` written from the built Wasm (39 functions, 92 entries); `make generate` reproduces it with the Stellar CLI. Remaining: maintainer approval |
-| C-04 | Write shared scenario file | S01 to S15 in `scenarios.json` with expected balances | Open | S | C-03 | Doing | Steps and balances for S01 to S15 in `scenarios/scenarios.json` ([contracts PR 76](https://github.com/Provisopay/Proviso-contracts/pull/76)), replayed on the real contract by `tests/scenarios_*.rs`. Done once C-03 is approved |
-| C-05 | Types, storage, events and errors | Round-trip and entry lifetime tests pass | Maintainer | M | C-03 | Doing | Typed storage helpers extend lifetimes on every access (`storage.rs`); round trips in every test; lifetimes in `tests/archive.rs`. Done once C-03 is approved |
-| C-06 | Roles and separation checks | Every forbidden role overlap has a failing-case test | Maintainer | M | C-05 | Doing | `roles.rs`; failing cases in `tests/roles.rs` and `tests/attacks_roles.rs`. Done once C-03 is approved |
-| C-07 | Deposit, withdrawal and reconcile | Two different people needed to withdraw; surplus credited correctly | Maintainer | M | C-06 | Doing | `treasury/`; `tests/treasury.rs`. Done once C-03 is approved |
-| C-08 | Budgets | Create, allocate and deallocate keep the accounting equations true | Maintainer | S | C-07 | Doing | `budget/`, `org/`; `tests/budget.rs`, `tests/org.rs`. Done once C-03 is approved |
-| C-09 | Submit, approve, reject, cancel and reserve | Final approval reserves everything or changes nothing | Maintainer | L | C-08 | Doing | `order/submit.rs`, `order/approve.rs`, `order/cancel.rs`; `tests/order_submit.rs`, `tests/order_approve.rs`, `tests/order_cancel.rs`. Done once C-03 is approved |
-| C-10 | Acknowledge, decline, payout and extend deadline | Late acknowledgement fails; payout cannot be the contract | Maintainer | M | C-09 | Doing | `order/acknowledge.rs`, `order/amend.rs`; `tests/order_cancel.rs`, `tests/order_amend.rs`. Done once C-03 is approved |
-| C-11 | Submit and review delivery, with `pay_accepted()` | 8 of 10 pays exactly 400; claims after the deadline fail | Maintainer | L | C-10 | Doing | `payment/mod.rs`, `delivery/submit.rs`, `delivery/review.rs`; `tests/delivery_submit.rs`, `tests/delivery_review.rs`. Done once C-03 is approved |
-| C-12 | Escalate, resolve, raise acceptance and drop dispute | Payment stays between accepted and claimed amounts | Maintainer | L | C-11 | Doing | `delivery/escalate.rs`, `delivery/resolve.rs`, `delivery/raise.rs`; `tests/delivery_dispute.rs`. Done once C-03 is approved |
-| C-13 | Replace arbiter and receiver | Swapped arbiter proposal fails; separation rules rechecked | Maintainer | M | C-12 | Doing | `delivery/arbiter.rs`, `order/receiver.rs`; `tests/delivery_dispute.rs`, `tests/order_amend.rs`. Done once C-03 is approved |
-| C-14 | Close, seller close and refund | Unpaid money returns; refunds cannot exceed payments | Maintainer | M | C-12 | Doing | `order/close.rs`, `payment/refund.rs`; `tests/order_close.rs`, `tests/payment_refund.rs`. Done once C-03 is approved |
-| C-15 | Freeze | New activity stops; every settlement action still works | Maintainer | S | C-13, C-14 | Doing | `org/config.rs`; a frozen-case test in every function test file and `tests/invariants_liveness.rs`. Done once C-03 is approved |
-| C-16 | Scenario tests | All 15 pass against the real contract | Open | M | C-04, C-15 | Doing | `tests/scenarios_s01_s05.rs`, `scenarios_s06_s10.rs`, `scenarios_s11_s15.rs` replay `scenarios.json`; all 15 pass. Done once C-03 is approved |
-| C-17 | Randomized accounting and closing tests | Equations hold; buyer can always close if nothing is escalated | Maintainer | L | C-15 | Doing | Reference model `tests/common/model.rs` ([contracts PR 74](https://github.com/Provisopay/Proviso-contracts/pull/74)); `tests/invariants_accounting.rs` (contract vs model, 48 random sequences); `tests/invariants_liveness.rs` (every non-escalated state closes). Done once C-03 is approved |
-| C-18 | Attack tests | Every attack listed in architecture section 9 has a test | Open | L | C-15 | Doing | `tests/attacks_payment.rs`, `attacks_roles.rs`, `attacks_delivery.rs`: double payment, double approval, overflow, missing trustline, swapped arbiter, stale role, endless deliveries, self-payment, re-entrant token. Done once C-03 is approved |
-| C-19 | Archived data recovery test | An expired order is restored and completed | Open | M | C-15 | Doing | `tests/archive.rs`: expired order, delivery, budget, member and instance entries restored and the order completed; entries to restore listed there. Done once C-03 is approved |
-| C-20 | Repeatable build and published code hash | Two machines produce the same hash | Maintainer | M | C-15 | Todo |  |
+| C-01 | Scaffold the repo | `make setup` and `make check` work from a clean clone and in CI | Maintainer | M | P-10 | Done | Setup and checks pass from a clean container ([contracts PR 71](https://github.com/Provisopay/Proviso-contracts/pull/71)) and in CI. CI also builds the WebAssembly with the real CLI, and the check is required: [contracts PR 86](https://github.com/Provisopay/Proviso-contracts/pull/86) |
+| C-02 | Measure resource use early | Prototype with 10 lines and 5 approvals measured; line limit confirmed or lowered | Maintainer | M | C-01 | Done | Real contract measured by `contracts/org/tests/limits.rs` (10 lines, 5 approvals, longest values, every event field) against Mainnet limits with 25% headroom required; `make limits` runs it in the Wasm VM. Prototype measured in [contracts PR 75](https://github.com/Provisopay/Proviso-contracts/pull/75): under 5% of every limit. CI runs the same test natively, without the CPU check. Line limit of 10 confirmed |
+| C-03 | Freeze interface spec v1 | `spec/org.v1.json` approved; changes now need a decision entry | Maintainer | M | C-02 | Done | Owner approved `spec/org.v1.json` on 2027-01-02, with D-027, D-028 and D-029. Written from the built Wasm (39 functions, 92 entries) and matched against a build with the real Stellar CLI. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-04 | Write shared scenario file | S01 to S15 in `scenarios.json` with expected balances | Open | S | C-03 | Done | Steps and balances for S01 to S15 in `scenarios/scenarios.json` ([contracts PR 76](https://github.com/Provisopay/Proviso-contracts/pull/76)), replayed on the real contract by `tests/scenarios_*.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-05 | Types, storage, events and errors | Round-trip and entry lifetime tests pass | Maintainer | M | C-03 | Done | Typed storage helpers extend lifetimes on every access (`storage.rs`); round trips in every test; lifetimes in `tests/archive.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-06 | Roles and separation checks | Every forbidden role overlap has a failing-case test | Maintainer | M | C-05 | Done | `roles.rs`; failing cases in `tests/roles.rs` and `tests/attacks_roles.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-07 | Deposit, withdrawal and reconcile | Two different people needed to withdraw; surplus credited correctly | Maintainer | M | C-06 | Done | `treasury/`; `tests/treasury.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-08 | Budgets | Create, allocate and deallocate keep the accounting equations true | Maintainer | S | C-07 | Done | `budget/`, `org/`; `tests/budget.rs`, `tests/org.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-09 | Submit, approve, reject, cancel and reserve | Final approval reserves everything or changes nothing | Maintainer | L | C-08 | Done | `order/submit.rs`, `order/approve.rs`, `order/cancel.rs`; `tests/order_submit.rs`, `tests/order_approve.rs`, `tests/order_cancel.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-10 | Acknowledge, decline, payout and extend deadline | Late acknowledgement fails; payout cannot be the contract | Maintainer | M | C-09 | Done | `order/acknowledge.rs`, `order/amend.rs`; `tests/order_cancel.rs`, `tests/order_amend.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-11 | Submit and review delivery, with `pay_accepted()` | 8 of 10 pays exactly 400; claims after the deadline fail | Maintainer | L | C-10 | Done | `payment/mod.rs`, `delivery/submit.rs`, `delivery/review.rs`; `tests/delivery_submit.rs`, `tests/delivery_review.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-12 | Escalate, resolve, raise acceptance and drop dispute | Payment stays between accepted and claimed amounts | Maintainer | L | C-11 | Done | `delivery/escalate.rs`, `delivery/resolve.rs`, `delivery/raise.rs`; `tests/delivery_dispute.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-13 | Replace arbiter and receiver | Swapped arbiter proposal fails; separation rules rechecked | Maintainer | M | C-12 | Done | `delivery/arbiter.rs`, `order/receiver.rs`; `tests/delivery_dispute.rs`, `tests/order_amend.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-14 | Close, seller close and refund | Unpaid money returns; refunds cannot exceed payments | Maintainer | M | C-12 | Done | `order/close.rs`, `payment/refund.rs`; `tests/order_close.rs`, `tests/payment_refund.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-15 | Freeze | New activity stops; every settlement action still works | Maintainer | S | C-13, C-14 | Done | `org/config.rs`; a frozen-case test in every function test file and `tests/invariants_liveness.rs`. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-16 | Scenario tests | All 15 pass against the real contract | Open | M | C-04, C-15 | Done | `tests/scenarios_s01_s05.rs`, `scenarios_s06_s10.rs`, `scenarios_s11_s15.rs` replay `scenarios.json`; all 15 pass. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-17 | Randomized accounting and closing tests | Equations hold; buyer can always close if nothing is escalated | Maintainer | L | C-15 | Done | Reference model `tests/common/model.rs` ([contracts PR 74](https://github.com/Provisopay/Proviso-contracts/pull/74)); `tests/invariants_accounting.rs` (contract vs model, 48 random sequences); `tests/invariants_liveness.rs` (every non-escalated state closes). Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-18 | Attack tests | Every attack listed in architecture section 9 has a test | Open | L | C-15 | Done | `tests/attacks_payment.rs`, `attacks_roles.rs`, `attacks_delivery.rs`: double payment, double approval, overflow, missing trustline, swapped arbiter, stale role, endless deliveries, self-payment, re-entrant token. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-19 | Archived data recovery test | An expired order is restored and completed | Open | M | C-15 | Done | `tests/archive.rs`: expired order, delivery, budget, member and instance entries restored and the order completed; entries to restore listed there. Merged: [contracts PR 91](https://github.com/Provisopay/Proviso-contracts/pull/91) |
+| C-20 | Repeatable build and published code hash | Two machines produce the same hash | Maintainer | M | C-15 | Doing | Build script merged: [contracts PR 73](https://github.com/Provisopay/Proviso-contracts/pull/73). Three clean builds on one machine gave the same hash, and a changed line was refused. Remaining: the same hash from a second machine, and publish it |
 | C-21 | Testnet deployment | One command deploys and seeds; address and hash recorded | Maintainer | M | C-16, C-17, C-20 | Todo |  |
 
 ## Phase 3: SDK (`proviso-sdk`)
@@ -120,21 +120,21 @@ Give the app and contributors one safe way in.
 
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
-| S-01 | Scaffold the repo | `pnpm setup:dev` and `pnpm check` work from a clean clone and in CI | Maintainer | M | P-10 | Doing | Scaffold passes `pnpm check`. Remaining: GitHub CI |
-| S-02 | Generate bindings | CI fails if output differs from the pinned spec | Maintainer | M | S-01, C-03 | Todo |  |
-| S-03 | Amount conversion | Text and `bigint` convert both ways with no rounding | Open | S | S-01 | Doing | Merged: [SDK PR 36](https://github.com/Provisopay/Proviso-sdk/pull/36). Remaining: S-01 |
-| S-04 | Mock client | Runs S01 to S15 in memory with the frozen interface | Maintainer | L | S-02, C-04 | Todo |  |
-| S-05 | Plain-language errors | Every error number has a message and a next step | Open | M | S-02 | Doing | Text for every current error number merged: [SDK PR 38](https://github.com/Provisopay/Proviso-sdk/pull/38). Remaining: check against the frozen interface (S-02) |
-| S-06 | Event decoding | Every event decodes; unknown versions fail clearly | Open | M | S-02 | Todo |  |
-| S-07 | Private-details fingerprint | Shared test vectors published and passing | Maintainer | M | S-01 | Doing | Hash and shared test vectors merged: [SDK PR 35](https://github.com/Provisopay/Proviso-sdk/pull/35). Remaining: S-01; check the vectors in the API and web |
-| S-08 | Genuine-contract, token and payout checks | Wrong hash, unknown token and missing trustline are all caught | Maintainer | M | S-02 | Doing | All three checks merged: [SDK PR 30](https://github.com/Provisopay/Proviso-sdk/pull/30), [SDK PR 29](https://github.com/Provisopay/Proviso-sdk/pull/29), [SDK PR 28](https://github.com/Provisopay/Proviso-sdk/pull/28). Remaining: publish the release hash list, export the checks, S-02 |
-| S-09 | Build, sign and track transactions | Unknown results are looked up by hash and never resent | Maintainer | L | S-02 | Doing | Build, submit and track merged: [SDK PR 33](https://github.com/Provisopay/Proviso-sdk/pull/33), [SDK PR 32](https://github.com/Provisopay/Proviso-sdk/pull/32). Remaining: export them and replace the placeholders in `src/tx/index.ts`, store `firstSentAt` with each hash, add a time limit to each lookup, try on testnet, S-02 |
-| S-10 | Restore archived entries | SDK restores and retries after asking the user | Maintainer | M | S-09, C-19 | Doing | Restore flow merged, tested with fixtures: [SDK PR 31](https://github.com/Provisopay/Proviso-sdk/pull/31). Remaining: export it, try on a real archived entry (C-19) |
-| S-11 | Photo evidence adapter | Produces a stable file hash and a viewable record | Open | S | S-01 | Doing | Merged: [SDK PR 34](https://github.com/Provisopay/Proviso-sdk/pull/34). Remaining: export it, S-01 |
-| S-12 | Mock and contract agree | Same scenarios give the same balances, states and errors | Open | M | S-04, C-16 | Todo |  |
-| S-13 | Full purchase in one command | `examples/full-loop.ts` passes on testnet: 600 available, 0 reserved, 400 spent | Maintainer | M | S-08, S-09, C-21 | Todo |  |
-| S-14 | Demo screen | Shows budget totals changing through the loop | Open | M | S-13 | Todo |  |
-| S-15 | Quick-start guide | A new developer completes it without help | Open | S | S-13 | Todo |  |
+| S-01 | Scaffold the repo | `pnpm setup:dev` and `pnpm check` work from a clean clone and in CI | Maintainer | M | P-10 | Done | Setup and checks pass from a clean container ([contracts PR 71](https://github.com/Provisopay/Proviso-contracts/pull/71)) and in CI |
+| S-02 | Generate bindings | CI fails if output differs from the pinned spec | Maintainer | M | S-01, C-03 | Done | `pnpm generate:check` runs inside `pnpm check`, which CI requires: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41) |
+| S-03 | Amount conversion | Text and `bigint` convert both ways with no rounding | Open | S | S-01 | Done | Merged: [SDK PR 36](https://github.com/Provisopay/Proviso-sdk/pull/36) |
+| S-04 | Mock client | Runs S01 to S15 in memory with the frozen interface | Maintainer | L | S-02, C-04 | Done | All 15 scenarios pass in memory: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41) |
+| S-05 | Plain-language errors | Every error number has a message and a next step | Open | M | S-02 | Done | Merged: [SDK PR 38](https://github.com/Provisopay/Proviso-sdk/pull/38). Checked number for number against the frozen interface: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41) |
+| S-06 | Event decoding | Every event decodes; unknown versions fail clearly | Open | M | S-02 | Done | All 30 events decode; unknown names and versions are refused: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41) |
+| S-07 | Private-details fingerprint | Shared test vectors published and passing | Maintainer | M | S-01 | Doing | Hash and shared test vectors merged: [SDK PR 35](https://github.com/Provisopay/Proviso-sdk/pull/35). Remaining: check the vectors in the API and web |
+| S-08 | Genuine-contract, token and payout checks | Wrong hash, unknown token and missing trustline are all caught | Maintainer | M | S-02 | Doing | All three checks merged: [SDK PR 30](https://github.com/Provisopay/Proviso-sdk/pull/30), [SDK PR 29](https://github.com/Provisopay/Proviso-sdk/pull/29), [SDK PR 28](https://github.com/Provisopay/Proviso-sdk/pull/28). Combined and exported as `checkReserve`: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41). Remaining: publish the release hash list (C-20) |
+| S-09 | Build, sign and track transactions | Unknown results are looked up by hash and never resent | Maintainer | L | S-02 | Doing | Build, submit and track merged: [SDK PR 33](https://github.com/Provisopay/Proviso-sdk/pull/33), [SDK PR 32](https://github.com/Provisopay/Proviso-sdk/pull/32). Exported, and a full purchase ran on testnet: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41). Remaining: store `firstSentAt` with each hash, add a time limit to each lookup |
+| S-10 | Restore archived entries | SDK restores and retries after asking the user | Maintainer | M | S-09, C-19 | Doing | Restore flow merged, tested with fixtures: [SDK PR 31](https://github.com/Provisopay/Proviso-sdk/pull/31). Exported: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41). Remaining: try on a real archived entry on testnet |
+| S-11 | Photo evidence adapter | Produces a stable file hash and a viewable record | Open | S | S-01 | Doing | Merged: [SDK PR 34](https://github.com/Provisopay/Proviso-sdk/pull/34). Remaining: export it |
+| S-12 | Mock and contract agree | Same scenarios give the same balances, states and errors | Open | M | S-04, C-16 | Done | Every scenario step is compared with the record the contract tests wrote: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41) |
+| S-13 | Full purchase in one command | `examples/full-loop.ts` passes on testnet: 600 available, 0 reserved, 400 spent | Maintainer | M | S-08, S-09, C-21 | Doing | `examples/full-loop.ts` gave 600, 0 and 400 on testnet: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41). Remaining: S-08, S-09 and C-21 |
+| S-14 | Demo screen | Shows budget totals changing through the loop | Open | M | S-13 | Doing | Screen merged on the mock: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41). Remaining: open it in a real browser, S-13 |
+| S-15 | Quick-start guide | A new developer completes it without help | Open | S | S-13 | Doing | Guide merged: [SDK PR 41](https://github.com/Provisopay/Proviso-sdk/pull/41). Remaining: a new developer completes it, S-13 |
 | S-16 | Publish a test version | Package published by a maintainer with pinned contract hash | Human | S | S-12, S-13, S-17 | Todo |  |
 | S-17 | Rename the package to `@provisopay/sdk` | Package name, docs and every reference in the API and web app changed; checks pass | Maintainer | S | P-08 | Todo |  |
 
@@ -145,7 +145,7 @@ Bring in contributors once there is something real to show.
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
 | W-01 | README and short demo video | Shows 8 of 10 items accepted and the remainder returned | Maintainer | S | S-14 | Todo |  |
-| W-02 | Clean-clone test | Someone outside the project sets up both repos with one command each | Human | S | S-15 | Todo |  |
+| W-02 | Clean-clone test | Someone outside the project sets up both repos with one command each | Human | S | S-15 | Doing | Automated test passes for both repos: [contracts PR 71](https://github.com/Provisopay/Proviso-contracts/pull/71). Remaining: a person outside the project does it, S-15 |
 | W-03 | Check live Wave rules | Limits, dates and identity checks confirmed | Human | S | W-01 | Doing | Rules guide merged: [contracts PR 72](https://github.com/Provisopay/Proviso-contracts/pull/72). Remaining: a person confirms the live limits and dates before the Wave |
 | W-04 | Write the first 10 issues | Each uses the template and fits in one week | Maintainer | M | W-03 | Doing | Triage and review guide merged: [contracts PR 70](https://github.com/Provisopay/Proviso-contracts/pull/70). Remaining: choose the first 10 issues |
 | W-05 | Apply with the first two repos | Application sent after W-01, W-02 and W-04; result recorded | Human | S | W-01, W-02, W-04 | Todo |  |
