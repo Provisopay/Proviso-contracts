@@ -10,10 +10,16 @@ use soroban_sdk::contracterror;
 #[repr(u32)]
 pub enum Error {
     // Roles
+    /// The caller does not hold the role, or is not the party, this needs.
     NotAuthorized = 1,
+    /// Two parties of one order would be the same person, or a member.
     RoleConflict = 2,
+    /// The change would leave the organization with no Admin.
     LastAdmin = 3,
+    /// A role bit that does not exist.
     InvalidRoles = 4,
+    /// The contract has no configuration. Cannot happen after deployment.
+    NotInitialized = 5,
 
     // Input
     InvalidAmount = 20,
@@ -51,7 +57,4 @@ pub enum Error {
     InspectionStillOpen = 84,
     ContestWindowClosed = 85,
     ArbiterMismatch = 86,
-
-    /// Scaffold only. Remove before the interface is frozen in C-03.
-    NotImplemented = 255,
 }

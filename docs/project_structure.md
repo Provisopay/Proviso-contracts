@@ -42,7 +42,7 @@ proviso-contracts/
 ├── ROADMAP.md                     # All remaining work
 ├── Cargo.toml
 ├── rust-toolchain.toml
-├── Makefile                       # setup, check, build, generate
+├── Makefile                       # setup, check, build, wasm, generate, limits
 ├── contracts/org/
 │   ├── Cargo.toml
 │   ├── src/                       # LOCKED
@@ -50,24 +50,28 @@ proviso-contracts/
 │   │   ├── types.rs               # Config, Budget, PurchaseOrder, Delivery
 │   │   ├── storage.rs             # Keys, reads, writes, lifetimes
 │   │   ├── roles.rs               # Roles and separation checks
-│   │   ├── treasury.rs            # Deposit, withdrawal, reconcile
-│   │   ├── budget.rs              # Create, allocate, deallocate
-│   │   ├── order.rs               # Submit, approve, acknowledge, close
-│   │   ├── delivery.rs            # Submit, review, escalate, resolve
-│   │   ├── payment.rs             # pay_accepted() and refund
+│   │   ├── org/                   # Constructor, config, freeze, members
+│   │   ├── treasury/              # Deposit, reconcile, withdrawal
+│   │   ├── budget/                # Create, activate, allocate, deallocate
+│   │   ├── order/                 # Submit, approve, cancel, acknowledge, amend, receiver, close
+│   │   ├── delivery/              # Submit, review, escalate, resolve, raise, arbiter
+│   │   ├── payment/               # pay_accepted() and refund
 │   │   ├── events.rs
 │   │   └── errors.rs              # Numbers never reused
 │   └── tests/
-│       ├── common/mod.rs          # Shared setup
-│       ├── scaffold.rs            # Proves the scaffold cannot deploy
-│       ├── scenarios.rs           # S01 to S15
-│       ├── invariants.rs          # Random action sequences
-│       ├── attacks.rs
-│       └── limits.rs              # 10 lines, 5 approvals
+│       ├── common/               # Fixture, JSON reader, scenario runner, reference model
+│       ├── <group>.rs             # One file per function group: org, treasury, budget,
+│       │                          #   order_*, delivery_*, payment_refund, roles
+│       ├── scenarios_s01_s05.rs   # S01 to S15, replayed from scenarios.json
+│       ├── invariants_*.rs        # Random sequences vs the model; buyer can always close
+│       ├── attacks_*.rs           # Payment, role and delivery attacks
+│       ├── archive.rs             # Expired entries restored
+│       └── limits.rs              # Largest order vs Mainnet limits
 ├── spec/                          # LOCKED, frozen interface
 │   └── org.v1.json
 ├── scenarios/
-│   └── scenarios.json             # Shared with the SDK mock
+│   ├── scenarios.json             # Shared with the SDK mock
+│   └── trace.json                 # What the contract did at every step, for the mock's parity test
 ├── deployments/
 │   ├── testnet.json
 │   └── mainnet.json               # FORBIDDEN to AI
