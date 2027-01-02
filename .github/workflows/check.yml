@@ -14,3 +14,80 @@ jobs:
           persist-credentials: false
       - run: make setup
       - run: make check
+
+  # C-01: build the WebAssembly that would be deployed. `make check` tests the
+  # contract as native Rust only, so a change could pass every test and still
+  # not build for the contract target.
+  #
+  # This uses `stellar contract build`, not plain cargo. soroban-sdk 30 refuses
+  # to build for wasm without Stellar CLI 30 or newer, because the CLI finishes
+  # the contract's interface data after the compile.
+  wasm:
+    runs-on: ubuntu-latest
+    env:
+      # To upgrade, change both lines. The checksum is the `digest` GitHub shows
+      # for the release file: github.com/stellar/stellar-cli/releases
+      STELLAR_CLI: 30.1.0
+      STELLAR_CLI_SHA256: 3b63e324c205273d06bced9a629b8b797b39bd160c75badfc261cebf0fcba67b
+      STELLAR_NO_UPDATE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the toolchain from rust-toolchain.toml
+        run: |
+          rustup toolchain install --no-self-update
+          rustup target add wasm32v1-none
+          cargo --version
+
+      - name: Install the Stellar CLI
+        run: |
+          FILE="stellar-cli-$STELLAR_CLI-x86_64-unknown-linux-gnu.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o "$FILE" \
+            "https://github.com/stellar/stellar-cli/releases/download/v$STELLAR_CLI/$FILE"
+          echo "$STELLAR_CLI_SHA256  $FILE" | sha256sum --check --strict
+          mkdir stellar-cli
+          tar -xzf "$FILE" -C stellar-cli stellar
+          echo "$RUNNER_TEMP/stellar-cli" >> "$GITHUB_PATH"
+          ./stellar-cli/stellar --version
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: wasm-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: |
+            wasm-${{ runner.os }}-
+
+      # soroban-sdk's `testutils` feature is for tests only. It must never reach
+      # the contract that gets deployed.
+      - name: Check that test-only features stay out of the release build
+        run: |
+          cargo tree -p proviso-org --target wasm32v1-none -e normal,build \
+            -f '{p} {f}' --locked > tree.txt
+          grep 'soroban-sdk v' tree.txt
+          if grep -i testutils tree.txt; then
+            echo "::error::testutils reached the wasm32v1-none release graph"
+            exit 1
+          fi
+
+      - name: Build the contract
+        run: make build
+
+      - name: Report the .wasm size
+        run: |
+          WASM=target/wasm32v1-none/release/proviso_org.wasm
+          test -s "$WASM"
+          SIZE=$(stat -c %s "$WASM")
+          echo "$WASM is $SIZE bytes"
+          {
+            echo "## WebAssembly build"
+            echo
+            echo "| File | Size (bytes) |"
+            echo "|---|---|"
+            echo "| \`$WASM\` | $SIZE |"
+          } >> "$GITHUB_STEP_SUMMARY"
