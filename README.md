@@ -87,4 +87,4 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problem
 
 ## License
 
-Apache-2.0 has been chosen ([D-025](docs/Decision.md)), but the `LICENSE` file is not added yet. Until it is, all rights are reserved and outside contributions cannot be merged.
+[Apache-2.0](LICENSE).

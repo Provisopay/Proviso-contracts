@@ -12,10 +12,11 @@ Records **why** a library or pattern was chosen. What the system does is in `ARC
 
 **D-001 to D-026 were proposed by AI and accepted by the project owner on 2027-01-01, using `plans/decision-sheet.md`. None has been tested in working code yet.**
 
-Three were accepted with a follow-up:
+Four were accepted with a follow-up:
 - **D-014:** look again before building screens (U-01).
 - **D-016:** two wallet packages have license problems that must be solved before release (U-19).
 - **D-024:** confirm event size in C-02.
+- **D-026:** a trademark lawyer should check the name before any public launch.
 
 ## Index
 
@@ -207,6 +208,7 @@ Three were accepted with a follow-up:
 - **Rejected:** renaming the product now. No clear conflict was found.
 - **Cost:** two names to explain.
 - **Revisit if:** a trademark lawyer finds a conflict, or an owner objects.
+- **Update 2027-01-01, EU and wider search:** the risk is higher than first thought. Details and sources are in `research/trademark-search.md`. Experian holds "PROVISO" in Australia for electronic bank statements and financial data, which is close to our field. The EU register has two live "PROVISO" marks. "Provisopay" had no matches, but it contains "Proviso", so it does not remove the risk. The owner saw these findings and kept the name while building.
 
 ## Template
 
