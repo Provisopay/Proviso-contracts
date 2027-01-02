@@ -1,0 +1,30 @@
+# Throwaway prototype for ROADMAP task C-02. Its own workspace, so the main
+# Cargo.lock does not change. Never deploy this; it has no business rules.
+[workspace]
+
+[package]
+name = "proviso-limits-prototype"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = "=30.1.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "=30.1.0", features = ["testutils"] }
+
+# Copied from the main workspace Cargo.toml so a Wasm build would match.
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true

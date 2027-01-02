@@ -10,6 +10,7 @@ Notable changes to this repository. The format follows [Keep a Changelog](https:
 
 - Project scaffold: folders, data models, placeholders and CI checks. No feature works yet
 - Code of conduct, security policy and this changelog
+- Apache-2.0 license
 - `acceptance_raised` event, the delivery number on `payment_made`, and resulting budget balances on `po_reserved`, `po_cancelled` and `po_closed`
 - Plans for the event and data gaps, and for splitting work into issues
 - The organization contract: treasury, budgets, members, orders, deliveries, disputes, refunds and freeze, with one `pay_accepted()` for every item payment
