@@ -158,23 +158,23 @@ Store private details and make chain data easy to search. Starts only if V-07 sa
 
 | ID | Task | Done when | Who | Size | Needs | Status | Evidence |
 |---|---|---|---|---|---|---|---|
-| A-01 | Scaffold the repo | Setup, check, local database and CI work from a clean clone | Maintainer | M | V-07, S-16 | Doing | Folder structure and data models only. Remaining: local database setup, CI. Feature work waits for V-07 |
-| A-02 | Database tables and migrations | All architecture section 7.2 tables exist; clean install works | Maintainer | M | A-01 | Doing | Models drafted. Names moved to private tables (D-022, https://github.com/Provisopay/Proviso-api/pull/26). Remaining: review, first migration |
-| A-03 | Wallet sign-in | Expired, reused and wrong-site challenges fail | Maintainer | L | A-02 | Todo |  |
-| A-04 | Access rules | Each role and order party tested, including denied cases | Maintainer | M | A-03 | Todo |  |
-| A-05 | Register organizations | Unknown code hash is refused | Open | S | A-04, S-08 | Todo |  |
-| A-06 | Private order drafts | Hash matches the SDK and links to the on-chain order | Open | M | A-04, S-07 | Todo |  |
-| A-07 | Private documents | Scanned uploads; links expire within 5 minutes; access logged | Maintainer | L | A-04 | Todo |  |
-| A-08 | Event indexer | Restart halfway loses and duplicates nothing | Maintainer | L | A-05, S-06 | Todo |  |
-| A-09 | Rebuild from the contract | Emptied chain tables are restored to matching balances | Maintainer | L | A-08 | Todo |  |
-| A-10 | Budgets, orders and timeline | Results match the contract and respect access rules | Open | M | A-08 | Todo |  |
-| A-11 | Tasks for the signed-in user | Correct list for each role | Open | M | A-10 | Todo |  |
-| A-12 | Hourly comparison and alerts | A planted mismatch triggers an alert | Maintainer | M | A-08 | Todo |  |
-| A-13 | API description file | Generated and checked in CI | Open | S | A-10 | Todo |  |
+| A-01 | Scaffold the repo | Setup, check, local database and CI work from a clean clone | Maintainer | M | V-07, S-16 | Doing | Ports, in-memory data layer, seed, replaceable app deps and first migration in https://github.com/Provisopay/Proviso-api/pull/31. Remaining: PostgreSQL in CI, V-07 and S-16 |
+| A-02 | Database tables and migrations | All architecture section 7.2 tables exist; clean install works | Maintainer | M | A-01 | Doing | drizzle/0000_initial.sql and 0001_auditors.sql generated from the schema (https://github.com/Provisopay/Proviso-api/pull/31). Not yet applied in CI |
+| A-03 | Wallet sign-in | Expired, reused and wrong-site challenges fail | Maintainer | L | A-02 | Doing | Challenges and cookie sessions built, 10 tests (https://github.com/Provisopay/Proviso-api/pull/31). SEP-10 XDR verifier waits on the SDK dependency |
+| A-04 | Access rules | Each role and order party tested, including denied cases | Maintainer | M | A-03 | Doing | src/plugins/access.ts, 7 tests including denied cases (https://github.com/Provisopay/Proviso-api/pull/31). Done when A-03 is |
+| A-05 | Register organizations | Unknown code hash is refused | Open | S | A-04, S-08 | Doing | Unknown code hash refused, Admin checked on-chain (https://github.com/Provisopay/Proviso-api/pull/31). Waits on S-08 and A-04 |
+| A-06 | Private order drafts | Hash matches the SDK and links to the on-chain order | Open | M | A-04, S-07 | Doing | SDK vectors pass; orders linked to drafts by hash (https://github.com/Provisopay/Proviso-api/pull/31). Waits on S-07 and A-04 |
+| A-07 | Private documents | Scanned uploads; links expire within 5 minutes; access logged | Maintainer | L | A-04 | Doing | Scanned uploads, 300-second links, audit log first, 8 tests (https://github.com/Provisopay/Proviso-api/pull/31). File store adapter not configured |
+| A-08 | Event indexer | Restart halfway loses and duplicates nothing | Maintainer | L | A-05, S-06 | Doing | Handlers, store and pass loop tested on replayed events (https://github.com/Provisopay/Proviso-api/pull/31). Real event source waits on the SDK and S-06 |
+| A-09 | Rebuild from the contract | Emptied chain tables are restored to matching balances | Maintainer | L | A-08 | Doing | src/indexer/rebuild.ts, 3 tests (https://github.com/Provisopay/Proviso-api/pull/31). Waits on A-08 |
+| A-10 | Budgets, orders and timeline | Results match the contract and respect access rules | Open | M | A-08 | Doing | Orgs, budgets, orders and timeline routes with access rules (https://github.com/Provisopay/Proviso-api/pull/31). Not yet compared with a live contract |
+| A-11 | Tasks for the signed-in user | Correct list for each role | Open | M | A-10 | Doing | src/modules/tasks, 7 tests, one per role (https://github.com/Provisopay/Proviso-api/pull/31) |
+| A-12 | Hourly comparison and alerts | A planted mismatch triggers an alert | Maintainer | M | A-08 | Doing | Planted mismatch alerts in tests (https://github.com/Provisopay/Proviso-api/pull/31). Not yet run against a contract |
+| A-13 | API description file | Generated and checked in CI | Open | S | A-10 | Doing | openapi.json generated from route schemas, pnpm openapi:check in check (https://github.com/Provisopay/Proviso-api/pull/31) |
 | A-14 | Backup and restore drill | Private details restored from backup and hashes verified | Human | M | A-07 | Todo |  |
-| A-15 | Email notifications (P1) | Approvals, deliveries, deadlines and payments covered | Open | M | A-10 | Todo |  |
-| A-16 | CSV export (P1) | Totals match the contract | Open | S | A-10 | Todo |  |
-| A-17 | Read-only auditor access (P1) | Auditor can view and cannot change anything | Maintainer | M | A-07 | Todo |  |
+| A-15 | Email notifications (P1) | Approvals, deliveries, deadlines and payments covered | Open | M | A-10 | Doing | src/jobs/notifications.ts (https://github.com/Provisopay/Proviso-api/pull/31). Mail adapter not configured |
+| A-16 | CSV export (P1) | Totals match the contract | Open | S | A-10 | Doing | Payments and budgets CSV with formula guard (https://github.com/Provisopay/Proviso-api/pull/31). Totals not yet compared with a contract |
+| A-17 | Read-only auditor access (P1) | Auditor can view and cannot change anything | Maintainer | M | A-07 | Doing | Auditor grants, reads everything and changes nothing, 4 tests (https://github.com/Provisopay/Proviso-api/pull/31) |
 
 ## Phase 6: Web app (`proviso-web`)
 
